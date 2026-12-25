@@ -1,0 +1,16 @@
+workflows:
+  check:
+    name: Build and test
+    instance_type: mac_mini_m2
+    max_build_duration: 40
+    environment:
+      xcode: latest
+    scripts:
+      - name: Build and test on a simulator
+        script: |
+          set -o pipefail
+          xcodebuild -version
+          SIM=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for r in sorted(d) if 'iOS' in r for x in d[r] if x['name'].startswith('iPhone')][-1])")
+          xcodebuild test -project Misbahi.xcodeproj -scheme Misbahi -destination "id=$SIM" CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|warning:|Test Case|\*\*" || { tail -60 build.log; exit 1; }
+    artifacts:
+      - build.log
