@@ -1,0 +1,59 @@
+name: iOS
+
+on:
+  push:
+  workflow_dispatch:
+    inputs:
+      upload:
+        description: Upload to TestFlight
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: macos-26
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and test
+        run: |
+          set -o pipefail
+          xcodebuild -version
+          SIM=$(xcrun simctl list devices available -j | python3 -c "import json,sys; d=json.load(sys.stdin)['devices']; print([x['udid'] for r in sorted(d) if 'iOS' in r for x in d[r] if x['name'].startswith('iPhone')][-1])")
+          xcodebuild test -project Misbahi.xcodeproj -scheme Misbahi -destination "id=$SIM" CODE_SIGNING_ALLOWED=NO 2>&1 | tee build.log | grep -E "error:|warning:|Test Case|\\*\\*" || { tail -60 build.log; exit 1; }
+
+  testflight:
+    needs: check
+    if: github.event_name == 'workflow_dispatch' && inputs.upload
+    runs-on: macos-26
+    timeout-minutes: 40
+    env:
+      KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Archive
+        run: |
+          xcodebuild archive -quiet -project Misbahi.xcodeproj -scheme Misbahi -destination "generic/platform=iOS" \
+            -archivePath "$RUNNER_TEMP/Misbahi.xcarchive" CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" \
+            DEVELOPMENT_TEAM="$TEAM_ID" CODE_SIGNING_ALLOWED=NO
+      - name: Sign and upload
+        env:
+          KEY_P8: ${{ secrets.ASC_KEY_P8 }}
+        run: |
+          KEY="$RUNNER_TEMP/AuthKey_$KEY_ID.p8"
+          trap 'rm -f "$KEY"' EXIT
+          (umask 077; printf '%s' "$KEY_P8" > "$KEY")
+          OPTIONS="$RUNNER_TEMP/export.plist"
+          plutil -create xml1 "$OPTIONS"
+          plutil -insert method -string app-store-connect "$OPTIONS"
+          plutil -insert destination -string upload "$OPTIONS"
+          plutil -insert signingStyle -string automatic "$OPTIONS"
+          plutil -insert teamID -string "$TEAM_ID" "$OPTIONS"
+          xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Misbahi.xcarchive" -exportPath "$RUNNER_TEMP/export" \
+            -exportOptionsPlist "$OPTIONS" -allowProvisioningUpdates \
+            -authenticationKeyPath "$KEY" -authenticationKeyID "$KEY_ID" -authenticationKeyIssuerID "$ISSUER_ID"

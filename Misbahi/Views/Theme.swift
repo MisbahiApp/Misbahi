@@ -1,0 +1,173 @@
+import Observation
+import SwiftUI
+import UIKit
+
+/// A complete set of colours. Add a new one to `all` and it appears in Settings by itself.
+struct Palette: Identifiable, Equatable {
+    let id: String
+    let name: String
+    let isLight: Bool
+    let ground: Color
+    let ground2: Color
+    let surface: Color
+    let line: Color
+    let ink: Color
+    let soft: Color
+    let bead: Color
+    let beadHi: Color
+    let beadOff: Color
+    let onBead: Color
+    let accent: Color
+    let accentInk: Color
+    let tassel: Color
+
+    static let all: [Palette] = [
+        Palette(id: "rose", name: "وردي", isLight: true,
+                ground: Color(hex: 0xFFEAF0), ground2: Color(hex: 0xF6BFCF), surface: Color(hex: 0xFFF6F8), line: Color(hex: 0xE5A5B8), ink: Color(hex: 0x4A0F29), soft: Color(hex: 0x7D2D4A), bead: Color(hex: 0xC93E6E), beadHi: Color(hex: 0xF9B3C8), beadOff: Color(hex: 0xEFAFC1), onBead: Color(hex: 0xFFFFFF), accent: Color(hex: 0xA01B4E), accentInk: Color(hex: 0xFFFFFF), tassel: Color(hex: 0xB4853A)),
+        Palette(id: "roseNight", name: "وردي ليلي", isLight: false,
+                ground: Color(hex: 0x43112A), ground2: Color(hex: 0x220614), surface: Color(hex: 0x57203A), line: Color(hex: 0x7D3B57), ink: Color(hex: 0xFFFFFF), soft: Color(hex: 0xEDBFCD), bead: Color(hex: 0xF08FAE), beadHi: Color(hex: 0xFFD6E1), beadOff: Color(hex: 0x6B2A47), onBead: Color(hex: 0x3A0A20), accent: Color(hex: 0xD9B26A), accentInk: Color(hex: 0x2C1703), tassel: Color(hex: 0xD9B26A)),
+        Palette(id: "emerald", name: "أخضر وذهبي معتق", isLight: false,
+                ground: Color(hex: 0x0F3D2E), ground2: Color(hex: 0x061F17), surface: Color(hex: 0x174C3A), line: Color(hex: 0x3C6B54), ink: Color(hex: 0xFFF8E7), soft: Color(hex: 0xCFD8BE), bead: Color(hex: 0xC29B52), beadHi: Color(hex: 0xF1DDA8), beadOff: Color(hex: 0x265642), onBead: Color(hex: 0x231800), accent: Color(hex: 0xDDBB72), accentInk: Color(hex: 0x261900), tassel: Color(hex: 0xE3C684)),
+        Palette(id: "turquoise", name: "فيروزي", isLight: false,
+                ground: Color(hex: 0x0B333B), ground2: Color(hex: 0x072329), surface: Color(hex: 0x114650), line: Color(hex: 0x2A6570), ink: Color(hex: 0xFFFFFF), soft: Color(hex: 0xB4D5D6), bead: Color(hex: 0x45C4B8), beadHi: Color(hex: 0xB4F0E9), beadOff: Color(hex: 0x1A5D69), onBead: Color(hex: 0x04262A), accent: Color(hex: 0xFF7350), accentInk: Color(hex: 0x2A0A02), tassel: Color(hex: 0xFF7350))
+    ]
+}
+
+extension Color {
+    init(hex: UInt32) {
+        self.init(.sRGB, red: Double((hex >> 16) & 255) / 255, green: Double((hex >> 8) & 255) / 255, blue: Double(hex & 255) / 255, opacity: 1)
+    }
+}
+
+@MainActor
+@Observable
+final class ThemeStore {
+    static let shared = ThemeStore()
+    private(set) var palette: Palette
+
+    private init() {
+        let saved = UserDefaults.standard.string(forKey: "palette")
+        palette = Palette.all.first { $0.id == saved } ?? Palette.all[0]
+    }
+
+    func choose(_ new: Palette) {
+        palette = new
+        UserDefaults.standard.set(new.id, forKey: "palette")
+    }
+}
+
+/// The current colours. Views that read these update when the palette changes.
+@MainActor
+enum Theme {
+    static var palette: Palette { ThemeStore.shared.palette }
+    static var ground: Color { palette.ground }
+    static var surface: Color { palette.surface }
+    static var line: Color { palette.line }
+    static var ink: Color { palette.ink }
+    static var soft: Color { palette.soft }
+    static var bead: Color { palette.bead }
+    static var beadHi: Color { palette.beadHi }
+    static var beadOff: Color { palette.beadOff }
+    static var onBead: Color { palette.onBead }
+    static var accent: Color { palette.accent }
+    static var accentInk: Color { palette.accentInk }
+    static var tassel: Color { palette.tassel }
+    static var backdrop: LinearGradient {
+        LinearGradient(colors: [palette.ground, palette.ground2], startPoint: .top, endPoint: .bottom)
+    }
+
+    /// Naskh lettering for the dhikr itself, scaled with the reader's text size.
+    static func naskh(_ size: CGFloat, relativeTo style: Font.TextStyle = .title2) -> Font {
+        for name in ["DecoTypeNaskh", "AlNile-Bold", "GeezaPro-Bold"] where UIFont(name: name, size: 12) != nil {
+            return .custom(name, size: size, relativeTo: style)
+        }
+        return .system(size: size, weight: .semibold)
+    }
+}
+
+struct FilledButton: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View { Look(configuration: configuration) }
+
+    private struct Look: View {
+        let configuration: ButtonStyleConfiguration
+        var body: some View {
+        configuration.label
+            .font(.headline)
+            .foregroundStyle(Theme.accentInk)
+            .padding(.horizontal, 26)
+            .frame(minHeight: 50)
+            .background(Theme.accent.opacity(configuration.isPressed ? 0.75 : 1), in: Capsule())
+        }
+    }
+}
+
+struct OutlineButton: ButtonStyle {
+    func makeBody(configuration: Configuration) -> some View { Look(configuration: configuration) }
+
+    private struct Look: View {
+        let configuration: ButtonStyleConfiguration
+        var body: some View {
+        configuration.label
+            .font(.subheadline.weight(.medium))
+            .foregroundStyle(Theme.ink)
+            .padding(.horizontal, 18)
+            .frame(minHeight: 46)
+            .background(configuration.isPressed ? Theme.line : .clear, in: Capsule())
+            .overlay(Capsule().strokeBorder(Theme.line, lineWidth: 1.5))
+        }
+    }
+}
+
+/// The opening words, in the Mushaf-style lettering that comes with iOS.
+struct OpeningWords: View {
+    private var basmalaFont: Font {
+        UIFont(name: "DiwanMishafi", size: 12) != nil
+            ? .custom("DiwanMishafi", size: 38, relativeTo: .largeTitle)
+            : Theme.naskh(34, relativeTo: .largeTitle)
+    }
+
+    var body: some View {
+        VStack(spacing: 6) {
+            Text("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ")
+                .font(basmalaFont)
+                .foregroundStyle(Theme.accent)
+                .lineLimit(1)
+                .minimumScaleFactor(0.5)
+                .padding(.vertical, 8)
+            Text("تقبّل الله صالح الأعمال")
+                .font(Theme.naskh(22))
+                .foregroundStyle(Theme.soft)
+        }
+        .multilineTextAlignment(.center)
+        .frame(maxWidth: .infinity)
+        .accessibilityElement(children: .combine)
+    }
+}
+
+/// Colour choices as small bead previews.
+struct PalettePicker: View {
+    var body: some View {
+        let current = Theme.palette
+        LazyVGrid(columns: [GridItem(.adaptive(minimum: 132), spacing: 12)], spacing: 12) {
+            ForEach(Palette.all) { palette in
+                Button { ThemeStore.shared.choose(palette) } label: {
+                    VStack(spacing: 10) {
+                        HStack(spacing: -3) {
+                            ForEach(0..<4, id: \.self) { _ in
+                                Circle().fill(RadialGradient(colors: [palette.beadHi, palette.bead], center: UnitPoint(x: 0.35, y: 0.3), startRadius: 0, endRadius: 14))
+                                    .frame(width: 20, height: 20)
+                            }
+                            Capsule().fill(palette.tassel).frame(width: 14, height: 24).padding(.leading, 5)
+                        }
+                        Text(palette.name).font(.footnote.weight(.medium)).foregroundStyle(palette.ink)
+                    }
+                    .frame(maxWidth: .infinity, minHeight: 84)
+                    .background(LinearGradient(colors: [palette.ground, palette.ground2], startPoint: .top, endPoint: .bottom), in: RoundedRectangle(cornerRadius: 16))
+                    .overlay(RoundedRectangle(cornerRadius: 16).strokeBorder(current == palette ? current.accent : palette.line, lineWidth: current == palette ? 3 : 1))
+                }
+                .buttonStyle(.plain)
+                .accessibilityAddTraits(current == palette ? .isSelected : [])
+            }
+        }
+    }
+}

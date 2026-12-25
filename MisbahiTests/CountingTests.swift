@@ -1,0 +1,68 @@
+import XCTest
+@testable import Misbahi
+
+final class CountingTests: XCTestCase {
+    private let salawat = "اللهم صل على محمد وآل محمد"
+    private let ghuyub = "يا علام الغيوب فلا يفوت شيء من علمه ولا يؤوده حفظه"
+
+    private func rep(_ s: String, _ n: Int) -> String { Array(repeating: s, count: n).joined(separator: " ") }
+    private func count(_ phrase: String, in text: String) -> Int {
+        CountingEngine.advance(Dhikr.single("t", phrase).stages, from: CountState(), transcript: text).total
+    }
+
+    func testExactRepetition() {
+        for n in [1, 33, 34, 100] {
+            for p in ["سبحان الله", "الحمد لله", "الله أكبر", salawat, ghuyub, "لا إله إلا الله", "أستغفر الله ربي وأتوب إليه", "لا حول ولا قوة إلا بالله"] {
+                XCTAssertEqual(count(p, in: rep(p, n)), n, p)
+            }
+        }
+    }
+
+    func testSpellingVariants() {
+        XCTAssertEqual(count("سبحان الله", in: rep("سُبْحانَ الله", 5)), 5)
+        XCTAssertEqual(count("الحمد لله", in: "الحمدلله الحمد لله الحمدلله"), 3)
+        XCTAssertEqual(count("الله أكبر", in: "الله اكبر الله كبر الله أكبر الله كبير"), 4)
+        XCTAssertEqual(count(salawat, in: "اللهم صلِ على محمد وال محمد اللهم صلي على محمد وعلى آل محمد"), 2)
+        XCTAssertEqual(count(ghuyub, in: "يا علام الغيوب فلا يفوت شي من علمه ولا يؤده حفظه يا علام الغيوب ولا يفوت شيء من علمه ولا يعوده حفظه"), 2)
+    }
+
+    func testOtherSpeechIsIgnored() {
+        XCTAssertEqual(count("سبحان الله", in: "وين الملح عطني الملعقة لو سمحت الأكل جاهز ان شاء الله"), 0)
+        XCTAssertEqual(count("سبحان الله", in: "سبحان الله سبحان الله جيبي الملح سبحان الله"), 3)
+        XCTAssertEqual(count("الله أكبر", in: "سبحان الله والحمد لله ولا إله إلا الله"), 0)
+        XCTAssertEqual(count(salawat, in: "اللهم صل على محمد"), 0)
+    }
+
+    func testZahraSequence() {
+        let all = rep("الله أكبر", 34) + " " + rep("الحمد لله", 33) + " " + rep("سبحان الله", 33)
+        XCTAssertEqual(CountingEngine.advance(Dhikr.zahra.stages, from: CountState(), transcript: all),
+                       CountState(stage: 2, count: 33, total: 100, isFinished: true))
+        let first = CountingEngine.advance(Dhikr.zahra.stages, from: CountState(), transcript: rep("الله أكبر", 20))
+        let second = CountingEngine.advance(Dhikr.zahra.stages, from: first, transcript: rep("الله أكبر", 14) + " الحمد لله")
+        XCTAssertEqual(second, CountState(stage: 1, count: 1, total: 35, isFinished: false))
+    }
+
+    func testDailyContent() {
+        let content = DailyContent.shared
+        XCTAssertEqual(content.names.count, 99)
+        XCTAssertGreaterThan(content.verses.count, 30)
+        XCTAssertNotEqual(content.verse(on: Date()), content.verse(on: Date().addingTimeInterval(86_400)))
+        for name in content.names {
+            XCTAssertEqual(count(name.call, in: rep(name.call, 33)), 33, name.call)
+        }
+    }
+
+    func testCommands() {
+        func check(_ text: String, _ phrase: String, _ target: Int?, line: UInt = #line) {
+            XCTAssertEqual(CommandParser.parse(text), VoiceCommand(phrase: phrase, target: target, isExplicit: true), line: line)
+        }
+        check("ابيك تعد لي كم مره اقول \(ghuyub)", ghuyub, nil)
+        check("عد لي سبحان الله ونبهني عند ١٠٠", "سبحان الله", 100)
+        check("ابيك تعد لي كم مرة أقول أستغفر الله ونبهني لما أوصل ثلاثة وثلاثين", "أستغفر الله", 33)
+        check("عد لي مية مرة سبحان الله", "سبحان الله", 100)
+        check("احسب لي لا إله إلا الله خمسمية مرة", "لا إله إلا الله", 500)
+        check("احسب لي سبحان الله ثلاثة وثلاثين مرة", "سبحان الله", 33)
+        XCTAssertTrue(CommandParser.parse("ابي تسبيحة الزهراء").isZahra)
+        XCTAssertFalse(CommandParser.parse("وين الملح").isExplicit)
+    }
+}

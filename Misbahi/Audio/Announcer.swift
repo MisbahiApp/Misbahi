@@ -1,0 +1,86 @@
+import AVFoundation
+import UIKit
+import UserNotifications
+
+/// Goal sound, vibration, spoken words, and a notification when the phone is locked.
+@MainActor
+final class Announcer: NSObject {
+    /// Called with true when the app starts making sound and false when it is done.
+    var onSpeaking: ((Bool) -> Void)?
+
+    private let synthesizer = AVSpeechSynthesizer()
+    private let voice = AVSpeechSynthesisVoice(language: "ar-SA") ?? AVSpeechSynthesisVoice(language: "ar-001")
+    private var player: AVAudioPlayer?
+    private var token = 0
+
+    override init() {
+        super.init()
+        synthesizer.delegate = self
+    }
+
+    func tick() {
+        UIImpactFeedbackGenerator(style: .light).impactOccurred()
+    }
+
+    /// Chime, vibration, then an optional short sentence.
+    func alert(_ sentence: String?, notification: String) {
+        playChime()
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
+        if UIApplication.shared.applicationState != .active { notify(notification) }
+        guard let sentence, voice != nil else { return }
+        token += 1
+        let current = token
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(0.9))
+            guard let self, self.token == current else { return }
+            self.speak(sentence)
+        }
+    }
+
+    func speak(_ sentence: String) {
+        guard let voice else { return }
+        token += 1
+        synthesizer.stopSpeaking(at: .immediate)
+        let utterance = AVSpeechUtterance(string: sentence)
+        utterance.voice = voice
+        onSpeaking?(true)
+        synthesizer.speak(utterance)
+    }
+
+    func silence() {
+        token += 1
+        synthesizer.stopSpeaking(at: .immediate)
+        onSpeaking?(false)
+    }
+
+    private func playChime() {
+        if player == nil, let url = Bundle.main.url(forResource: "goal", withExtension: "wav") {
+            player = try? AVAudioPlayer(contentsOf: url)
+        }
+        player?.currentTime = 0
+        player?.play()
+    }
+
+    private func notify(_ body: String) {
+        let content = UNMutableNotificationContent()
+        content.title = "مسباحي"
+        content.body = body
+        content.sound = .default
+        UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil))
+    }
+
+    private func finishedSpeaking() {
+        let current = token
+        Task { @MainActor [weak self] in
+            try? await Task.sleep(for: .seconds(0.25))
+            guard let self, self.token == current else { return }
+            self.onSpeaking?(false)
+        }
+    }
+}
+
+extension Announcer: AVSpeechSynthesizerDelegate {
+    nonisolated func speechSynthesizer(_ synthesizer: AVSpeechSynthesizer, didFinish utterance: AVSpeechUtterance) {
+        DispatchQueue.main.async { MainActor.assumeIsolated { self.finishedSpeaking() } }
+    }
+}
