@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   check:
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
@@ -32,7 +32,7 @@ jobs:
   testflight:
     needs: check
     if: github.event_name == 'workflow_dispatch' && inputs.upload
-    runs-on: macos-15
+    runs-on: macos-15-intel
     timeout-minutes: 40
     env:
       KEY_ID: ${{ secrets.ASC_KEY_ID }}
