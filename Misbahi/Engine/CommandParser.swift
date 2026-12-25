@@ -64,10 +64,9 @@ enum CommandParser {
         // «عد لي سبحان الله مية مرة»
         if end - start >= 3, timesWords.contains(words[end - 1]) {
             var numberStart: Int?
-            var q = end - 2
-            while q > start, let n = number(words, at: q), n.next == end - 1 {
-                numberStart = q
-                q -= 1
+            // «وثلاثين» is only a number after «ثلاثة», so keep looking back past words that fail alone.
+            for q in stride(from: end - 2, to: max(start, end - 7), by: -1) {
+                if let n = number(words, at: q), n.next == end - 1 { numberStart = q }
             }
             if let s = numberStart {
                 if result.target == nil { result.target = number(words, at: s)?.value }
