@@ -13,6 +13,24 @@ permissions:
   contents: read
 
 jobs:
+  engine:
+    # The counting code has no Apple-only parts, so it is also tested on Linux, which starts faster.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Test the counting engine
+        run: |
+          swift --version
+          P="$RUNNER_TEMP/engine"
+          mkdir -p "$P/Sources/Misbahi" "$P/Tests/MisbahiTests"
+          cp Misbahi/Engine/*.swift Misbahi/Model/Dhikr.swift "$P/Sources/Misbahi/"
+          # testDailyContent needs the app bundle, so it runs only with the full app.
+          sed '/func testDailyContent/,/^    }$/d' MisbahiTests/CountingTests.swift > "$P/Tests/MisbahiTests/CountingTests.swift"
+          printf '%s\n' '// swift-tools-version:5.9' 'import PackageDescription' \
+            'let package = Package(name: "Misbahi", targets: [.target(name: "Misbahi"), .testTarget(name: "MisbahiTests", dependencies: ["Misbahi"])])' > "$P/Package.swift"
+          swift test --package-path "$P"
+
   check:
     runs-on: macos-15-intel
     timeout-minutes: 40
