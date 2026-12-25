@@ -36,6 +36,8 @@ jobs:
           swift test --package-path "$P"
 
   check:
+    # Codemagic builds every push. This stays as a manual spare.
+    if: github.event_name == 'workflow_dispatch'
     runs-on: macos-latest
     timeout-minutes: 40
     steps:

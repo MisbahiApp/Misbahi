@@ -27,6 +27,35 @@
 • عدّ باللمس للأماكن الهادئة
 • بدون إعلانات ولا حساب، وسجلك يبقى على جوالك
 
+# English
+
+**Name (30):** Misbahi - Voice Tasbih
+
+**Subtitle (30):** Say your dhikr, we count
+
+**Keywords (100):** tasbih,dhikr,zikr,counter,voice,hands free,99 names,allah,tasbeeh,salawat,istighfar,ayah,muslim
+
+**Description**
+
+Empower your soul. Strengthen your faith.
+
+Misbahi keeps remembrance of Allah close, wherever your day takes you. Say your dhikr while you cook, walk or rest, and Misbahi listens and counts, with no tapping and no losing track.
+
+• Counts any Arabic dhikr by voice, including long phrases of your own
+• Ask in Arabic by voice: say what to count and when to alert you
+• Tasbih al-Zahra in its three stages (34, 33, 33), moving on by itself
+• Your own goal, with a chime, spoken words and vibration when you reach it
+• Keeps counting with the screen locked
+• A verse of glad tidings or wisdom every day, with an optional reminder
+• The 99 Names of Allah with short meanings
+• Four colour themes
+• Tap to count in quiet places
+• No ads and no account. Your history stays on your phone
+
+The app's screens and voice recognition are in Arabic.
+
+---
+
 ## ملاحظات للمراجع (App Review)
 
 The microphone is used only to recognise dhikr phrases and count them. Audio is never stored or sent to us. Background audio mode is needed so counting continues with the screen locked during a session the user started. To test: open the app, tap "سبحان الله", say "Subhan Allah" several times, and the number increases. Tapping the ring also counts.
