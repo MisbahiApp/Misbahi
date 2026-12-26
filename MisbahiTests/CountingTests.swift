@@ -52,6 +52,17 @@ final class CountingTests: XCTestCase {
         }
     }
 
+    func testBreathing() {
+        let plan = BreathingPlan()
+        XCTAssertEqual(plan.moment(at: 1), .getReady)
+        XCTAssertEqual(plan.moment(at: 3), .breathing(round: 0, phase: .inhale, second: 1, progress: 0))
+        XCTAssertEqual(plan.moment(at: 9), .breathing(round: 0, phase: .hold, second: 3, progress: 0.5))
+        XCTAssertEqual(plan.moment(at: 13), .breathing(round: 0, phase: .exhale, second: 3, progress: 0.5))
+        XCTAssertEqual(plan.moment(at: 37), .breathing(round: 2, phase: .exhale, second: 3, progress: 0.5))
+        XCTAssertEqual(plan.moment(at: 39), .finished)
+        XCTAssertEqual((0..<40).map { plan.step(at: Double($0)) }.max(), 9)
+    }
+
     func testCommands() {
         func check(_ text: String, _ phrase: String, _ target: Int?, line: UInt = #line) {
             XCTAssertEqual(CommandParser.parse(text), VoiceCommand(phrase: phrase, target: target, isExplicit: true), line: line)

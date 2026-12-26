@@ -24,13 +24,15 @@ final class AppModel {
     private(set) var isListening = false
     @ObservationIgnored private var committed = CountState()
     @ObservationIgnored private var stages: [CountingStage] = []
+    @ObservationIgnored private var isHoldingListening = false
     @ObservationIgnored private var requestTimer: Task<Void, Never>?
     @ObservationIgnored private var teachHandler: ((String) -> Void)?
 
     init(store: Store? = nil) {
         self.store = store ?? Store()
         UserDefaults.standard.register(defaults: [
-            Setting.listenOnOpen: true, Setting.speakAlerts: true, Setting.haptics: true, Setting.onDeviceOnly: false
+            Setting.listenOnOpen: true, Setting.speakAlerts: true, Setting.haptics: true, Setting.onDeviceOnly: false,
+            MorningView.enabledKey: true
         ])
         listener.onTranscript = { [weak self] in self?.received($0) }
         listener.onSegmentEnd = { [weak self] in self?.commitSegment() }
@@ -55,12 +57,25 @@ final class AppModel {
     // MARK: Asking by voice
 
     func waitForRequest() {
-        guard dhikr == nil else { return }
+        guard dhikr == nil, !isHoldingListening else { return }
         mode = .waitingForRequest
         heard = ""
         hint = nil
         listen(store.library.flatMap { $0.steps.map(\.text) } + ["عد لي", "نبهني عند", "تسبيحة الزهراء"])
         if !isListening { mode = .idle }
+    }
+
+    /// Screens such as the morning breath and the names stay quiet: nothing listens behind them.
+    func holdListening(_ hold: Bool) {
+        isHoldingListening = hold
+        if hold { stopWaiting() }
+    }
+
+    /// Goes back to listening for a request, if the user has that setting on.
+    func listenIfWanted() {
+        guard isOn(Setting.listenOnOpen), mode == .idle, SpeechListener.hasPermission,
+              UIApplication.shared.applicationState == .active else { return }
+        waitForRequest()
     }
 
     func stopWaiting() {

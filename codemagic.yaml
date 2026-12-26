@@ -33,7 +33,10 @@ workflows:
             xcrun simctl io "$SIM" screenshot "screenshots/$name.png"
           }
           shot welcome -didOnboard NO
-          for p in rose roseNight emerald turquoise; do shot "home-$p" -didOnboard YES -palette "$p"; done
+          for p in rose roseNight emerald turquoise; do shot "home-$p" -didOnboard YES -palette "$p" -morningBreath NO; done
+          xcrun simctl launch --terminate-running-process "$SIM" com.misbahiapp.misbahi -didOnboard YES -showMorning YES
+          sleep 7; xcrun simctl io "$SIM" screenshot screenshots/morning-breath.png
+          sleep 38; xcrun simctl io "$SIM" screenshot screenshots/morning-name.png
     artifacts:
       - build.log
       - screenshots/*.png

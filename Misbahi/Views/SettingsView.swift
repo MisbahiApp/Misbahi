@@ -8,6 +8,7 @@ struct SettingsView: View {
     @AppStorage(AppModel.Setting.haptics) private var haptics = true
     @AppStorage(DailyReminder.enabledKey) private var dailyVerse = false
     @AppStorage(DailyReminder.minutesKey) private var dailyMinutes = DailyReminder.defaultMinutes
+    @AppStorage(MorningView.enabledKey) private var morningBreath = true
     @State private var notificationsDenied = false
     @AppStorage(AppModel.Setting.onDeviceOnly) private var onDeviceOnly = false
 
@@ -31,6 +32,10 @@ struct SettingsView: View {
                     Toggle("تنبيه بالكلام عند الهدف", isOn: $speakAlerts)
                     Toggle("اهتزاز خفيف مع كل تسبيحة", isOn: $haptics)
                 } footer: { Text("العد يتوقف لحظة كلام التطبيق فقط، عشان ما يعد صوته.") }
+
+                Section {
+                    Toggle("نَفَس الصباح عند أول فتح", isOn: $morningBreath)
+                } footer: { Text("يظهر مرة في اليوم بين ٤ و١١ صباحاً، ويمكن تخطيه.") }
 
                 Section {
                     Toggle("إشعار يومي بالآية", isOn: $dailyVerse)

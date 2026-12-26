@@ -4,7 +4,6 @@ import SwiftUI
 struct MisbahiApp: App {
     @State private var model = AppModel()
     @AppStorage(AppModel.Setting.didOnboard) private var didOnboard = false
-    @AppStorage(AppModel.Setting.listenOnOpen) private var listenOnOpen = true
     @Environment(\.scenePhase) private var scenePhase
 
     var body: some Scene {
@@ -19,7 +18,7 @@ struct MisbahiApp: App {
             case .active:
                 model.appBecameActive()
                 Task { await DailyReminder.refresh() }
-                if didOnboard, listenOnOpen, model.mode == .idle, SpeechListener.hasPermission { model.waitForRequest() }
+                if didOnboard { model.listenIfWanted() }
             case .background:
                 // Only an open counting session keeps the microphone on in the background.
                 model.stopWaiting()

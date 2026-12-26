@@ -61,7 +61,7 @@ struct NamesView: View {
                     }
                 }
                 if names.isEmpty { Text("ما لقيت اسم بهذا البحث").foregroundStyle(Theme.soft) }
-                Text("ترتيب الأسماء من رواية الترمذي المشهورة، والمعاني مختصرة.")
+                Text("ترتيب الأسماء من رواية الترمذي المشهورة. المعاني والتأملات كتابة مختصرة، وليست أحاديث.")
                     .font(.caption).foregroundStyle(Theme.soft)
             }
             .padding(16)
@@ -70,7 +70,11 @@ struct NamesView: View {
         .navigationTitle("أسماء الله الحسنى")
         .navigationBarTitleDisplayMode(.inline)
         .searchable(text: $search, prompt: "البحث عن اسم أو معنى")
-        .onAppear { model.stopWaiting() }
+        .onAppear { model.holdListening(true) }
+        .onDisappear {
+            model.holdListening(false)
+            model.listenIfWanted()
+        }
         .sheet(item: $selected, onDismiss: startCounting) { name in
             NameDetail(name: name) {
                 toCount = name
@@ -108,9 +112,7 @@ private struct NameDetail: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 18) {
-                Text(name.name).font(Theme.naskh(46, relativeTo: .largeTitle)).foregroundStyle(Theme.accent)
-                block("المعنى", name.meaning)
-                block("أثره في حياتنا", name.reflection)
+                NameSummary(name: name)
                 Button("التسبيح بـ «\(name.call)»", action: count).buttonStyle(FilledButton())
             }
             .multilineTextAlignment(.center)
@@ -118,12 +120,5 @@ private struct NameDetail: View {
             .padding(24)
         }
         .background(Theme.backdrop.ignoresSafeArea())
-    }
-
-    private func block(_ title: String, _ text: String) -> some View {
-        VStack(spacing: 4) {
-            Text(title).font(.footnote.weight(.semibold)).foregroundStyle(Theme.soft)
-            Text(text).font(.title3).foregroundStyle(Theme.ink)
-        }
     }
 }

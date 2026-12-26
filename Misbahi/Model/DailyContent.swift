@@ -20,6 +20,8 @@ struct DivineName: Codable, Hashable, Identifiable {
     let call: String
     let meaning: String
     let reflection: String
+    /// What repeating the name can awaken in us. A reflection, not a narration.
+    let effect: String
 
     var dhikr: Dhikr { .single("name-\(id)", call) }
 }

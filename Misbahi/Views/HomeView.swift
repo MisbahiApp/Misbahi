@@ -8,7 +8,8 @@ struct HomeView: View {
     @State private var showSettings = false
     @State private var today = Date()
     @Environment(\.scenePhase) private var scenePhase
-    @AppStorage(AppModel.Setting.listenOnOpen) private var listenOnOpen = true
+    @State private var showMorning = false
+    @State private var afterMorning: Dhikr?
 
     private var isWaiting: Bool { model.mode == .waitingForRequest }
 
@@ -20,6 +21,18 @@ struct HomeView: View {
                     .listRowSeparator(.hidden)
 
                 Section {
+                    Button(action: openMorning) {
+                        HStack(spacing: 14) {
+                            Image(systemName: "wind").font(.title2).foregroundStyle(Theme.accent)
+                            VStack(alignment: .leading, spacing: 4) {
+                                Text("نَفَس الصباح").font(Theme.naskh(22)).foregroundStyle(Theme.ink)
+                                Text("ثلاثة أنفاس مع «يا رب» و«يا الله»، ثم اسم اليوم").font(.footnote).foregroundStyle(Theme.soft)
+                            }
+                        }
+                        .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
+                        .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
                     if let verse = DailyContent.shared.verse(on: today) { VerseCard(verse: verse) }
                     NavigationLink { NamesView() } label: {
                         VStack(alignment: .leading, spacing: 4) {
@@ -67,13 +80,23 @@ struct HomeView: View {
             .sheet(item: $editing, onDismiss: listenAgain) { EditorView(dhikr: $0) }
             .sheet(isPresented: $showStats, onDismiss: listenAgain) { StatsView() }
             .sheet(isPresented: $showSettings, onDismiss: listenAgain) { SettingsView() }
-            .onAppear(perform: listenAgain)
+            .fullScreenCover(isPresented: $showMorning, onDismiss: morningClosed) {
+                MorningView(name: DailyContent.shared.name(on: today)) { afterMorning = $0 }
+            }
+            .onAppear {
+                openMorningIfDue()
+                listenAgain()
+            }
         }
         // Outside the stack, so counting can also start from the names screen.
         .fullScreenCover(isPresented: Binding(get: { model.dhikr != nil }, set: { if !$0 { model.close() } }), onDismiss: listenAgain) {
             CounterView()
         }
-        .onChange(of: scenePhase) { _, phase in if phase == .active { today = Date() } }
+        .onChange(of: scenePhase) { _, phase in
+            guard phase == .active else { return }
+            today = Date()
+            openMorningIfDue()
+        }
     }
 
     private var listenPanel: some View {
@@ -149,8 +172,28 @@ struct HomeView: View {
     }
 
     private func listenAgain() {
-        guard listenOnOpen, model.mode == .idle, SpeechListener.hasPermission, UIApplication.shared.applicationState == .active else { return }
-        model.waitForRequest()
+        model.listenIfWanted()
+    }
+
+    private func openMorning() {
+        model.holdListening(true)
+        showMorning = true
+    }
+
+    private func openMorningIfDue() {
+        guard MorningView.isDue(), model.dhikr == nil, editing == nil, !showStats, !showSettings, !showMorning else { return }
+        openMorning()
+    }
+
+    /// Runs after the morning screen is gone, so the counter can open.
+    private func morningClosed() {
+        model.holdListening(false)
+        if let dhikr = afterMorning {
+            afterMorning = nil
+            model.open(dhikr)
+        } else {
+            listenAgain()
+        }
     }
 }
 
