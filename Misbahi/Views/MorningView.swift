@@ -59,7 +59,7 @@ struct MorningView: View {
             let moment = plan.moment(at: elapsed)
             VStack(spacing: 26) {
                 Spacer(minLength: 0)
-                Text(title(moment)).font(Theme.naskh(34, relativeTo: .largeTitle)).foregroundStyle(Theme.accent)
+                Text(title(moment)).font(Theme.heading(34, relativeTo: .largeTitle)).foregroundStyle(Theme.accent)
                 circle(moment)
                 roundMarks(moment)
                 Text(L("تنفّس براحتك، وإذا حسّيت بدوخة ارجع لنفَسك الطبيعي.", "Breathe comfortably. If you feel dizzy, return to your normal breathing."))
@@ -116,7 +116,7 @@ struct MorningView: View {
                 .scaleEffect(scale)
                 .padding(66)
             VStack(spacing: 0) {
-                if !words.isEmpty { Text(words).font(Theme.naskh(34)) }
+                if !words.isEmpty { Text(words).font(Theme.heading(34)) }
                 if !second.isEmpty { Text(second).font(.system(size: 40, weight: .semibold, design: .rounded)) }
             }
             .foregroundStyle(Theme.onBead)

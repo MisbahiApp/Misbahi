@@ -7,7 +7,7 @@ struct VerseCard: View {
         VStack(spacing: 10) {
             Text(verse.heading).font(.footnote.weight(.semibold)).foregroundStyle(Theme.accent)
             Text(verse.quoted)
-                .font(Theme.naskh(24))
+                .font(Theme.quran(22))
                 .foregroundStyle(Theme.ink)
                 .lineSpacing(8)
                 .multilineTextAlignment(.center)
@@ -98,12 +98,12 @@ struct NamesView: View {
 
     private var virtue: some View {
         VStack(spacing: 10) {
-            Text("\u{200F}﴿\(DailyContent.virtueVerse)﴾\u{200F}").font(Theme.naskh(23)).foregroundStyle(Theme.accent)
+            Text("\u{200F}﴿\(DailyContent.virtueVerse)﴾\u{200F}").font(Theme.quran(21)).foregroundStyle(Theme.accent)
             if LanguageStore.shared.isEnglish {
                 Text("The Most Beautiful Names belong to Allah, so call on Him by them.").foregroundStyle(Theme.ink)
             }
             Text(L("الأعراف، من الآية \(180.digits)", "From Al-A'raf, verse \(180.digits)")).font(.caption).foregroundStyle(Theme.soft)
-            Text(L("قال رسول الله ﷺ: «\(DailyContent.virtueHadith)»", "The Messenger of Allah ﷺ said that Allah has ninety-nine names, and whoever encompasses them will enter Paradise.")).font(Theme.naskh(20)).foregroundStyle(Theme.ink)
+            Text(L("قال رسول الله ﷺ: «\(DailyContent.virtueHadith)»", "The Messenger of Allah ﷺ said that Allah has ninety-nine names, and whoever encompasses them will enter Paradise.")).font(Theme.heading(20)).foregroundStyle(Theme.ink)
             Text(L("رواه البخاري ومسلم", "Narrated by al-Bukhari and Muslim")).font(.caption).foregroundStyle(Theme.soft)
             Text(L("وإحصاؤها: معرفتها وفهم معانيها، والدعاء بها، والعمل بما تقتضيه.", "To encompass them is to know them, understand them, call on Allah by them and live by them.")).font(.footnote).foregroundStyle(Theme.soft)
         }

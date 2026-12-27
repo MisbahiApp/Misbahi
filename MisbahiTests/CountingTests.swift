@@ -1,3 +1,6 @@
+#if canImport(UIKit)
+import UIKit
+#endif
 import XCTest
 @testable import Misbahi
 
@@ -43,6 +46,7 @@ final class CountingTests: XCTestCase {
     }
 
     func testDailyContent() {
+        for font in ["Amiri-Regular", "Amiri-Bold", "AmiriQuran-Regular"] { XCTAssertNotNil(UIFont(name: font, size: 20), font) }
         let content = DailyContent.shared
         XCTAssertEqual(content.names.count, 99)
         XCTAssertGreaterThan(content.verses.count, 30)

@@ -86,12 +86,19 @@ enum Theme {
         LinearGradient(colors: [palette.ground, palette.ground2], startPoint: .top, endPoint: .bottom)
     }
 
-    /// Naskh lettering for the dhikr itself, scaled with the reader's text size.
+    /// Naskh lettering for Arabic dhikr. Amiri ships inside the app, so it looks the same on every phone.
     static func naskh(_ size: CGFloat, relativeTo style: Font.TextStyle = .title2) -> Font {
-        for name in ["DecoTypeNaskh", "AlNile-Bold", "GeezaPro-Bold"] where UIFont(name: name, size: 12) != nil {
-            return .custom(name, size: size, relativeTo: style)
-        }
-        return .system(size: size, weight: .semibold)
+        .custom(size >= 30 ? "Amiri-Bold" : "Amiri-Regular", size: size, relativeTo: style)
+    }
+
+    /// For verses. The phone's own fonts lack some Quranic marks and break words around them.
+    static func quran(_ size: CGFloat, relativeTo style: Font.TextStyle = .title2) -> Font {
+        .custom("AmiriQuran-Regular", size: size, relativeTo: style)
+    }
+
+    /// For interface text that changes with the language: naskh in Arabic, the system font in English.
+    static func heading(_ size: CGFloat, relativeTo style: Font.TextStyle = .title2) -> Font {
+        LanguageStore.shared.isEnglish ? .system(size: size * 0.8, weight: .semibold, design: .rounded) : naskh(size, relativeTo: style)
     }
 }
 
@@ -128,18 +135,12 @@ struct OutlineButton: ButtonStyle {
     }
 }
 
-/// The opening words, in the Mushaf-style lettering that comes with iOS.
+/// The opening words, in Quranic lettering.
 struct OpeningWords: View {
-    private var basmalaFont: Font {
-        UIFont(name: "DiwanMishafi", size: 12) != nil
-            ? .custom("DiwanMishafi", size: 38, relativeTo: .largeTitle)
-            : Theme.naskh(34, relativeTo: .largeTitle)
-    }
-
     var body: some View {
         VStack(spacing: 6) {
             Text("بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ")
-                .font(basmalaFont)
+                .font(Theme.quran(32, relativeTo: .largeTitle))
                 .foregroundStyle(Theme.accent)
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
@@ -148,7 +149,7 @@ struct OpeningWords: View {
                 Text("In the name of Allah, the Most Compassionate, the Most Merciful").font(.footnote).foregroundStyle(Theme.soft)
             }
             Text(L("تقبّل الله صالح الأعمال", "May Allah accept our good deeds"))
-                .font(Theme.naskh(22))
+                .font(Theme.heading(21))
                 .foregroundStyle(Theme.soft)
         }
         .multilineTextAlignment(.center)

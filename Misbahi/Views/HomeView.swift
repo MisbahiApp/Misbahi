@@ -25,7 +25,7 @@ struct HomeView: View {
                         HStack(spacing: 14) {
                             Image(systemName: "wind").font(.title2).foregroundStyle(Theme.accent)
                             VStack(alignment: .leading, spacing: 4) {
-                                Text(L("نَفَس الصباح", "Morning breath")).font(Theme.naskh(22)).foregroundStyle(Theme.ink)
+                                Text(L("نَفَس الصباح", "Morning breath")).font(Theme.heading(22)).foregroundStyle(Theme.ink)
                                 Text(L("ثلاثة أنفاس مع «يا رب» و«يا الله»، ثم اسم اليوم", "Three breaths with “Ya Rabb” and “Ya Allah”, then a name for today")).font(.footnote).foregroundStyle(Theme.soft)
                             }
                         }
@@ -36,7 +36,7 @@ struct HomeView: View {
                     if let verse = DailyContent.shared.verse(on: today) { VerseCard(verse: verse) }
                     NavigationLink { NamesView() } label: {
                         VStack(alignment: .leading, spacing: 4) {
-                            Text(L("أسماء الله الحسنى", "The 99 Names of Allah")).font(Theme.naskh(22)).foregroundStyle(Theme.ink)
+                            Text(L("أسماء الله الحسنى", "The 99 Names of Allah")).font(Theme.heading(22)).foregroundStyle(Theme.ink)
                             if let name = DailyContent.shared.name(on: today) {
                                 Text(L("اسم اليوم: \(name.name)، \(name.meaning)", "Today: \(name.nameEn), \(name.meaningEn)")).font(.footnote).foregroundStyle(Theme.soft)
                             }
@@ -119,7 +119,7 @@ struct HomeView: View {
             .accessibilityLabel(isWaiting ? L("إيقاف الاستماع", "Stop listening") : L("بدء الاستماع", "Start listening"))
 
             Text(headline)
-                .font(Theme.naskh(25))
+                .font(Theme.heading(25))
                 .foregroundStyle(Theme.ink)
                 .multilineTextAlignment(.center)
             Text(L("مثال: «ابيك تعد لي كم مرة أقول أستغفر الله، ونبهني عند ١٠٠»", "Just start, for example “Subhan Allah”, and counting begins. Requests in Arabic work too."))
@@ -150,7 +150,7 @@ struct HomeView: View {
     private func row(_ dhikr: Dhikr) -> some View {
         Button { model.open(dhikr) } label: {
             VStack(alignment: .leading, spacing: 4) {
-                Text(dhikr.displayTitle).font(Theme.naskh(22)).foregroundStyle(Theme.ink)
+                Text(dhikr.displayTitle).font(dhikr.isSequence ? Theme.heading(22) : Theme.naskh(22)).foregroundStyle(Theme.ink)
                 GlossText(text: dhikr.title)
                 if dhikr.isSequence {
                     Text(dhikr.steps.map { "\(($0.target ?? 0).digits) \(Gloss.of($0.text)?.sound ?? $0.text)" }.joined(separator: L("، ", ", ")))

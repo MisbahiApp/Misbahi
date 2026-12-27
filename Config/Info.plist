@@ -12,6 +12,12 @@
 	<string>نستخدم المايك عشان نسمع تسبيحك ونعدّه بدون لمس الجوال. ما نحفظ أي تسجيل.</string>
 	<key>NSSpeechRecognitionUsageDescription</key>
 	<string>نتعرّف على كلمات الذكر عشان نعدّها. على بعض الأجهزة تتم المعالجة لدى Apple.</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>Amiri-Regular.ttf</string>
+		<string>Amiri-Bold.ttf</string>
+		<string>AmiriQuran.ttf</string>
+	</array>
 	<key>UIBackgroundModes</key>
 	<array><string>audio</string></array>
 	<key>UILaunchScreen</key>

@@ -61,7 +61,10 @@ struct SettingsView: View {
                 } header: { Text(L("الخصوصية", "Privacy")) } footer: {
                     Text(L("التطبيق ما يحفظ صوتك ولا يرسله لنا. إذا كان التعرّف داخل الجوال متاحاً يُستخدم دائماً، وإلا يعالج الصوت عند Apple. يمكن تفعيل «بدون إنترنت فقط» لمنع ذلك.", "The app never stores your voice or sends it to us. Recognition runs on your phone when available. Otherwise Apple processes the audio. Turn on “Offline only” to prevent that."))
                 }
-                Section(L("المراجع", "Credits")) { Text(MorningView.credit) }
+                Section(L("المراجع", "Credits")) {
+                    Text(MorningView.credit)
+                    Text(L("الخط العربي: أميري، برخصة SIL OFL", "Arabic typeface: Amiri, under the SIL Open Font License"))
+                }
                 Section {
                     LabeledContent(L("الإصدار", "Version"), value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "")
                 }
