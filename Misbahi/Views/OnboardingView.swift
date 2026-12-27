@@ -7,18 +7,19 @@ struct OnboardingView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 22) {
-                OpeningWords().padding(.top, 32)
+                LanguagePicker().frame(maxWidth: 240).padding(.top, 20)
+                OpeningWords()
                 BeadRing(lit: 21, beads: 33).frame(width: 220, height: 220)
-                Text("سبّح، وأنا أعد لك").font(Theme.naskh(36, relativeTo: .largeTitle)).foregroundStyle(Theme.ink).multilineTextAlignment(.center)
+                Text(L("سبّح، وأنا أعد لك", "Say your dhikr. I'll count.")).font(Theme.naskh(36, relativeTo: .largeTitle)).foregroundStyle(Theme.ink).multilineTextAlignment(.center)
                 PalettePicker()
-                Text("قل الذكر بصوتك أثناء الطبخ أو المشي، والعدد يزيد بدون لمس الجوال. وعند الهدف يوصلك تنبيه.")
+                Text(L("قل الذكر بصوتك أثناء الطبخ أو المشي، والعدد يزيد بدون لمس الجوال. وعند الهدف يوصلك تنبيه.", "Say your dhikr aloud while you cook or walk, and the count goes up without touching your phone. You'll hear an alert when you reach your goal."))
                     .foregroundStyle(Theme.soft)
                     .multilineTextAlignment(.center)
-                Text("عشان أسمعك أحتاج المايك والتعرّف على الكلام. ما نحفظ صوتك ولا يوصلنا.")
+                Text(L("عشان أسمعك أحتاج المايك والتعرّف على الكلام. ما نحفظ صوتك ولا يوصلنا.", "To hear you, the app needs the microphone and speech recognition. We never store or receive your voice."))
                     .font(.footnote)
                     .foregroundStyle(Theme.soft)
                     .multilineTextAlignment(.center)
-                Button("متابعة") {
+                Button(L("متابعة", "Continue")) {
                     isAsking = true
                     Task {
                         _ = await SpeechListener.requestPermission()

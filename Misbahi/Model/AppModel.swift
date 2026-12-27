@@ -92,7 +92,7 @@ final class AppModel {
             try? await Task.sleep(for: .seconds(1.5))
             guard !Task.isCancelled, let self, self.mode == .waitingForRequest else { return }
             if !self.perform(text, typed: false) {
-                self.hint = "ما فهمت الطلب، قله مرة ثانية"
+                self.hint = L("ما فهمت الطلب، قله مرة ثانية", "I didn't catch that. Please say it again.")
                 self.heard = ""
                 self.listener.restartSegment()
             }
@@ -150,7 +150,7 @@ final class AppModel {
         committed = state
         UIApplication.shared.isIdleTimerDisabled = true
         listen(hints(for: dhikr))
-        if confirm, isListening, isOn(Setting.speakAlerts) { announcer.speak("تفضل، أعد لك") }
+        if confirm, isListening, isOn(Setting.speakAlerts) { announcer.speak(L("تفضل، أعد لك", "Go ahead, I'm counting"), inEnglish: LanguageStore.shared.isEnglish) }
         // So a goal reached while the phone is locked can show on the lock screen.
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound]) { _, _ in }
     }
@@ -250,12 +250,12 @@ final class AppModel {
                 guard let self, self.state.isFinished, !self.isListening, self.mode == .counting else { return }
                 self.listener.stop()
             }
-            announcer.alert(speaks ? "تقبل الله" : nil, notification: "اكتملت \(dhikr.title)، تقبّل الله")
+            announcer.alert(speaks ? L("تقبل الله", "May Allah accept") : nil, inEnglish: LanguageStore.shared.isEnglish, notification: L("اكتملت \(dhikr.title)، تقبّل الله", "\(dhikr.displayTitle) is complete. May Allah accept."))
         } else if state.stage != old.stage {
             let next = dhikr.steps[state.stage].text
-            announcer.alert(speaks ? next : nil, notification: "الآن: \(next)")
+            announcer.alert(speaks ? next : nil, notification: L("الآن: \(next)", "Now: \(Gloss.of(next)?.sound ?? next)"))
         } else if let target, target > 0, state.total / target > old.total / target {
-            announcer.alert(speaks ? "وصلت \(state.total)" : nil, notification: "وصلت \(state.total.arabic) من \(dhikr.title)")
+            announcer.alert(speaks ? L("وصلت \(state.total)", "You reached \(state.total)") : nil, inEnglish: LanguageStore.shared.isEnglish, notification: L("وصلت \(state.total.digits) من \(dhikr.title)", "You reached \(state.total.digits)"))
         }
     }
 

@@ -6,11 +6,21 @@ struct Verse: Codable, Hashable {
     let surah: String
     let ref: String
     let text: String
+    let surahEn: String
+    let textEn: String
 
-    var quoted: String { "﴿\(text)﴾" }
+    var heading: String { L("\(kind) اليوم", kind == "بشرى" ? "Glad tidings for today" : "Wisdom for today") }
+
+    /// What is shared and sent as a notification.
+    var shareText: String {
+        LanguageStore.shared.isEnglish ? "\(quoted)\n\(textEn)\n\(source)" : "\(quoted)\n\(source)"
+    }
+
+    /// The marks keep the brackets the right way round inside English screens.
+    var quoted: String { "\u{200F}﴿\(text)﴾\u{200F}" }
     var source: String {
         let ayah = ref.split(separator: ":").last.flatMap { Int($0) } ?? 0
-        return "سورة \(surah)، الآية \(ayah.arabic)"
+        return L("سورة \(surah)، الآية \(ayah.digits)", "Surah \(surahEn), verse \(ayah.digits)")
     }
 }
 
@@ -22,6 +32,11 @@ struct DivineName: Codable, Hashable, Identifiable {
     let reflection: String
     /// What repeating the name can awaken in us. A reflection, not a narration.
     let effect: String
+    let nameEn: String
+    let callEn: String
+    let meaningEn: String
+    let effectEn: String
+    let reflectionEn: String
 
     var dhikr: Dhikr { .single("name-\(id)", call) }
 }
@@ -75,8 +90,8 @@ enum DailyReminder {
                   let time = calendar.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: day),
                   time > Date(), let verse = DailyContent.shared.verse(on: day) else { continue }
             let content = UNMutableNotificationContent()
-            content.title = "\(verse.kind) اليوم"
-            content.body = "\(verse.quoted)\n\(verse.source)"
+            content.title = verse.heading
+            content.body = verse.shareText
             content.sound = .default
             let parts = calendar.dateComponents([.year, .month, .day, .hour, .minute], from: time)
             let trigger = UNCalendarNotificationTrigger(dateMatching: parts, repeats: false)

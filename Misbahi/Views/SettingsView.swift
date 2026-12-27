@@ -26,22 +26,23 @@ struct SettingsView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("الألوان") { PalettePicker().padding(.vertical, 6) }
+                Section(L("اللغة", "Language")) { LanguagePicker() }
+                Section(L("الألوان", "Colours")) { PalettePicker().padding(.vertical, 6) }
                 Section {
-                    Toggle("يسمعني أول ما أفتح التطبيق", isOn: $listenOnOpen)
-                    Toggle("تنبيه بالكلام عند الهدف", isOn: $speakAlerts)
-                    Toggle("اهتزاز خفيف مع كل تسبيحة", isOn: $haptics)
-                } footer: { Text("العد يتوقف لحظة كلام التطبيق فقط، عشان ما يعد صوته.") }
+                    Toggle(L("يسمعني أول ما أفتح التطبيق", "Listen as soon as I open the app"), isOn: $listenOnOpen)
+                    Toggle(L("تنبيه بالكلام عند الهدف", "Speak when I reach my goal"), isOn: $speakAlerts)
+                    Toggle(L("اهتزاز خفيف مع كل تسبيحة", "Light vibration with each count"), isOn: $haptics)
+                } footer: { Text(L("العد يتوقف لحظة كلام التطبيق فقط، عشان ما يعد صوته.", "Counting pauses only while the app is speaking, so it doesn't count its own voice.")) }
 
                 Section {
-                    Toggle("نَفَس الصباح عند أول فتح", isOn: $morningBreath)
-                } footer: { Text("يظهر مرة في اليوم بين ٤ و١١ صباحاً، ويمكن تخطيه.") }
+                    Toggle(L("نَفَس الصباح عند أول فتح", "Morning breath on first open"), isOn: $morningBreath)
+                } footer: { Text(L("يظهر مرة في اليوم بين ٤ و١١ صباحاً، ويمكن تخطيه.", "Appears once a day between 4 and 11 in the morning. You can skip it.")) }
 
                 Section {
-                    Toggle("إشعار يومي بالآية", isOn: $dailyVerse)
-                    if dailyVerse { DatePicker("الوقت", selection: dailyTime, displayedComponents: .hourAndMinute) }
-                    if notificationsDenied { Button("السماح بالإشعارات من الإعدادات") { openSystemSettings() } }
-                } header: { Text("آية كل يوم") } footer: { Text("آية فيها بشرى أو حكمة، تتغير كل يوم.") }
+                    Toggle(L("إشعار يومي بالآية", "Daily verse notification"), isOn: $dailyVerse)
+                    if dailyVerse { DatePicker(L("الوقت", "Time"), selection: dailyTime, displayedComponents: .hourAndMinute) }
+                    if notificationsDenied { Button(L("السماح بالإشعارات من الإعدادات", "Allow notifications in Settings")) { openSystemSettings() } }
+                } header: { Text(L("آية كل يوم", "A verse a day")) } footer: { Text(L("آية فيها بشرى أو حكمة، تتغير كل يوم.", "A verse of glad tidings or wisdom, new each day.")) }
                 .onChange(of: dailyVerse) { _, isOn in
                     Task {
                         if isOn, await !DailyReminder.requestPermission() {
@@ -55,18 +56,19 @@ struct SettingsView: View {
                 }
 
                 Section {
-                    LabeledContent("التعرّف داخل الجوال", value: model.listener.supportsOnDevice ? "متاح" : "غير متاح")
-                    Toggle("بدون إنترنت فقط", isOn: $onDeviceOnly)
-                } header: { Text("الخصوصية") } footer: {
-                    Text("التطبيق ما يحفظ صوتك ولا يرسله لنا. إذا كان التعرّف داخل الجوال متاحاً يُستخدم دائماً، وإلا يعالج الصوت عند Apple. يمكن تفعيل «بدون إنترنت فقط» لمنع ذلك.")
+                    LabeledContent(L("التعرّف داخل الجوال", "Recognition on this phone"), value: model.listener.supportsOnDevice ? L("متاح", "Available") : L("غير متاح", "Not available"))
+                    Toggle(L("بدون إنترنت فقط", "Offline only"), isOn: $onDeviceOnly)
+                } header: { Text(L("الخصوصية", "Privacy")) } footer: {
+                    Text(L("التطبيق ما يحفظ صوتك ولا يرسله لنا. إذا كان التعرّف داخل الجوال متاحاً يُستخدم دائماً، وإلا يعالج الصوت عند Apple. يمكن تفعيل «بدون إنترنت فقط» لمنع ذلك.", "The app never stores your voice or sends it to us. Recognition runs on your phone when available. Otherwise Apple processes the audio. Turn on “Offline only” to prevent that."))
                 }
+                Section(L("المراجع", "Credits")) { Text(MorningView.credit) }
                 Section {
-                    LabeledContent("الإصدار", value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "")
+                    LabeledContent(L("الإصدار", "Version"), value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "")
                 }
             }
-            .navigationTitle("الإعدادات")
+            .navigationTitle(L("الإعدادات", "Settings"))
             .navigationBarTitleDisplayMode(.inline)
-            .toolbar { ToolbarItem(placement: .confirmationAction) { Button("تم") { dismiss() } } }
+            .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("تم", "Done")) { dismiss() } } }
         }
     }
 }

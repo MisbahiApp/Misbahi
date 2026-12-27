@@ -32,9 +32,11 @@ workflows:
             sleep 6
             xcrun simctl io "$SIM" screenshot "screenshots/$name.png"
           }
-          shot welcome -didOnboard NO
-          for p in rose roseNight emerald turquoise; do shot "home-$p" -didOnboard YES -palette "$p" -morningBreath NO; done
-          xcrun simctl launch --terminate-running-process "$SIM" com.misbahiapp.misbahi -didOnboard YES -showMorning YES
+          shot welcome -didOnboard NO -language ar
+          shot welcome-en -didOnboard NO -language en
+          shot home-en -didOnboard YES -language en -morningBreath NO
+          for p in rose roseNight emerald turquoise; do shot "home-$p" -didOnboard YES -palette "$p" -language ar -morningBreath NO; done
+          xcrun simctl launch --terminate-running-process "$SIM" com.misbahiapp.misbahi -didOnboard YES -showMorning YES -language ar
           sleep 7; xcrun simctl io "$SIM" screenshot screenshots/morning-breath.png
           sleep 38; xcrun simctl io "$SIM" screenshot screenshots/morning-name.png
     artifacts:

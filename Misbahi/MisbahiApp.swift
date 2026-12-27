@@ -10,8 +10,6 @@ struct MisbahiApp: App {
         WindowGroup {
             RootView()
                 .environment(model)
-                .environment(\.layoutDirection, .rightToLeft)
-                .environment(\.locale, Locale(identifier: "ar"))
         }
         .onChange(of: scenePhase) { _, phase in
             switch phase {
@@ -37,6 +35,8 @@ private struct RootView: View {
         Group {
             if didOnboard { HomeView() } else { OnboardingView() }
         }
+        .environment(\.layoutDirection, LanguageStore.shared.isEnglish ? .leftToRight : .rightToLeft)
+        .environment(\.locale, LanguageStore.shared.locale)
         .preferredColorScheme(Theme.palette.isLight ? .light : .dark)
         .tint(Theme.accent)
     }

@@ -22,31 +22,31 @@ struct EditorView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section("الذكر") {
-                    TextField("كتابة الذكر أو قوله بالصوت", text: $text, axis: .vertical).font(Theme.naskh(22)).lineLimit(2...6)
-                    Button(recording == .text ? "تم" : "إدخال بالصوت", systemImage: recording == .text ? "checkmark" : "mic") {
+                Section(L("الذكر", "Dhikr")) {
+                    TextField(L("كتابة الذكر أو قوله بالصوت", "Type it in Arabic, or say it"), text: $text, axis: .vertical).font(Theme.naskh(22)).lineLimit(2...6)
+                    Button(recording == .text ? L("تم", "Done") : L("إدخال بالصوت", "Say it"), systemImage: recording == .text ? "checkmark" : "mic") {
                         toggle(.text)
                     }
                 }
                 Section {
-                    TextField("مثلاً ١٠٠", text: $goal).keyboardType(.numberPad)
-                } header: { Text("التنبيه عند") } footer: { Text("يُترك فارغاً لو بدون هدف.") }
+                    TextField(L("مثلاً ١٠٠", "For example 100"), text: $goal).keyboardType(.numberPad)
+                } header: { Text(L("التنبيه عند", "Alert me at")) } footer: { Text(L("يُترك فارغاً لو بدون هدف.", "Leave empty for no goal.")) }
 
                 Section {
                     ForEach(draft.voiceVariants, id: \.self) { Text($0) }
                         .onDelete { draft.voiceVariants.remove(atOffsets: $0) }
                     if recording == .voice, !latest.isEmpty { Text(latest).foregroundStyle(.secondary) }
-                    Button(recording == .voice ? "حفظ النطق" : "تدريب على صوتي", systemImage: "waveform") { toggle(.voice) }
+                    Button(recording == .voice ? L("حفظ النطق", "Save my pronunciation") : L("تدريب على صوتي", "Train on my voice"), systemImage: "waveform") { toggle(.voice) }
                         .disabled(!isValid)
-                } header: { Text("تدريب الصوت") } footer: {
-                    Text("إذا كان العد يفوّت بعض المرات، قل الذكر مرة واحدة هنا بطريقتك المعتادة، ويصير التطبيق يعرفه.")
+                } header: { Text(L("تدريب الصوت", "Voice training")) } footer: {
+                    Text(L("إذا كان العد يفوّت بعض المرات، قل الذكر مرة واحدة هنا بطريقتك المعتادة، ويصير التطبيق يعرفه.", "If some repetitions are missed, say the dhikr once here in your usual way, and the app will recognise it."))
                 }
             }
-            .navigationTitle(text.isEmpty ? "ذكر جديد" : "تعديل الذكر")
+            .navigationTitle(text.isEmpty ? L("ذكر جديد", "New dhikr") : L("تعديل الذكر", "Edit dhikr"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .cancellationAction) { Button("إلغاء") { dismiss() } }
-                ToolbarItem(placement: .confirmationAction) { Button("حفظ", action: save).disabled(!isValid) }
+                ToolbarItem(placement: .cancellationAction) { Button(L("إلغاء", "Cancel")) { dismiss() } }
+                ToolbarItem(placement: .confirmationAction) { Button(L("حفظ", "Save"), action: save).disabled(!isValid) }
             }
             .onAppear { goal = model.store.target(for: draft).map { String($0) } ?? "" }
             .onChange(of: text) { draft.voiceVariants = [] } // learned for the old wording

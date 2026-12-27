@@ -37,22 +37,22 @@ struct CounterView: View {
             .frame(maxWidth: .infinity)
         }
         .background(Theme.backdrop.ignoresSafeArea())
-        .alert("التنبيه عند", isPresented: $askingGoal) {
-            TextField("رقم", text: $goalText).keyboardType(.numberPad)
-            Button("تم") {
+        .alert(L("التنبيه عند", "Alert me at"), isPresented: $askingGoal) {
+            TextField(L("رقم", "Number"), text: $goalText).keyboardType(.numberPad)
+            Button(L("تم", "Done")) {
                 if let n = Int(ArabicText.normalize(goalText)), n > 0 { model.setTarget(min(n, 99_999)) }
             }
-            Button("إلغاء", role: .cancel) {}
+            Button(L("إلغاء", "Cancel"), role: .cancel) {}
         }
     }
 
     private var topBar: some View {
         HStack {
-            Button("رجوع") { model.close() }.buttonStyle(OutlineButton())
+            Button(L("رجوع", "Back")) { model.close() }.buttonStyle(OutlineButton())
             Spacer()
             HStack(spacing: 8) {
                 Circle().fill(isLive ? Theme.accent : Theme.line).frame(width: 10, height: 10)
-                Text(isLive ? "أسمعك" : "متوقف").font(.subheadline)
+                Text(isLive ? L("أسمعك", "Listening") : L("متوقف", "Paused")).font(.subheadline)
             }
             .accessibilityElement(children: .combine)
         }
@@ -68,7 +68,7 @@ struct CounterView: View {
             ZStack {
                 BeadRing(lit: layout.lit, beads: layout.beads)
                 VStack(spacing: 2) {
-                    Text(shownCount.arabic)
+                    Text(shownCount.digits)
                         .font(.system(size: 112, weight: .semibold, design: .rounded))
                         .minimumScaleFactor(0.4)
                         .lineLimit(1)
@@ -82,26 +82,29 @@ struct CounterView: View {
             .contentShape(Circle())
         }
         .buttonStyle(.plain)
-        .accessibilityLabel("العدد \(shownCount)، \(goalLine)")
-        .accessibilityHint("اضغط للعد باللمس")
+        .accessibilityLabel(L("العدد \(shownCount)، \(goalLine)", "Count \(shownCount), \(goalLine)"))
+        .accessibilityHint(L("اضغط للعد باللمس", "Tap to count by touch"))
     }
 
     private var goalLine: String {
-        if model.state.isFinished { return "تقبّل الله" }
-        guard let goal else { return "بدون هدف" }
+        if model.state.isFinished { return L("تقبّل الله", "May Allah accept") }
+        guard let goal else { return L("بدون هدف", "No goal") }
         let reached = model.dhikr?.isSequence == false && model.state.total >= goal
-        return "من \(goal.arabic)" + (reached ? " · اكتمل" : "")
+        return L("من \(goal.digits)", "of \(goal.digits)") + (reached ? L(" · اكتمل", " · reached") : "")
     }
 
     private var phrase: some View {
         let text: String = {
             guard let dhikr = model.dhikr else { return "" }
-            return model.state.isFinished ? dhikr.title : dhikr.steps[model.state.stage].text
+            return model.state.isFinished ? dhikr.displayTitle : dhikr.steps[model.state.stage].text
         }()
-        return Text(text)
-            .font(Theme.naskh(text.count > 34 ? 25 : 32, relativeTo: .title))
-            .multilineTextAlignment(.center)
-            .fixedSize(horizontal: false, vertical: true)
+        return VStack(spacing: 6) {
+            Text(text)
+                .font(Theme.naskh(text.count > 34 ? 25 : 32, relativeTo: .title))
+                .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
+            GlossText(text: text, alignment: .center)
+        }
     }
 
     private func stagesBar(_ dhikr: Dhikr) -> some View {
@@ -111,7 +114,7 @@ struct CounterView: View {
                 let current = !done && i == model.state.stage
                 VStack(spacing: 6) {
                     Capsule().fill(done ? Theme.bead : current ? Theme.accent : Theme.beadOff).frame(height: 4)
-                    Text("\(step.text) \((step.target ?? 0).arabic)")
+                    Text("\(Gloss.of(step.text)?.sound ?? step.text) \((step.target ?? 0).digits)")
                         .font(.footnote)
                         .foregroundStyle(current ? Theme.ink : Theme.soft)
                         .multilineTextAlignment(.center)
@@ -125,12 +128,12 @@ struct CounterView: View {
         let presets = [33, 100, 1000]
         let isOther = model.target.map { !presets.contains($0) } ?? false
         return VStack(spacing: 8) {
-            Text("التنبيه عند").font(.footnote).foregroundStyle(Theme.soft)
+            Text(L("التنبيه عند", "Alert me at")).font(.footnote).foregroundStyle(Theme.soft)
             HStack(spacing: 8) {
                 ForEach(presets, id: \.self) { n in
-                    chip(n.arabic, selected: model.target == n) { model.setTarget(model.target == n ? nil : n) }
+                    chip(n.digits, selected: model.target == n) { model.setTarget(model.target == n ? nil : n) }
                 }
-                chip(isOther ? (model.target ?? 0).arabic : "رقم آخر", selected: isOther) {
+                chip(isOther ? (model.target ?? 0).digits : L("رقم آخر", "Other"), selected: isOther) {
                     goalText = ""
                     askingGoal = true
                 }
@@ -154,24 +157,24 @@ struct CounterView: View {
     private var message: String {
         if model.state.isFinished { return "" }
         switch model.listener.status {
-        case .noPermission: return "المايك غير مسموح. العد باللمس متاح، والسماح به من الإعدادات."
-        case .noConnection: return "ما أقدر أسمع الآن. تأكد من الإنترنت ومن تفعيل الإملاء في إعدادات لوحة المفاتيح. أحاول مرة ثانية…"
-        case .unavailable: return "التعرّف على الصوت غير متاح. العد باللمس متاح."
-        case .interrupted: return "وقف الاستماع بسبب مكالمة أو تطبيق آخر، ويرجع بعدها."
-        case .idle: return "اضغط «متابعة بالصوت» أو عدّ باللمس."
-        case .listening: return model.heard.isEmpty ? "سبّح بصوتك، وأنا أعد لك" : "سمعت: \(model.heard)"
+        case .noPermission: return L("المايك غير مسموح. العد باللمس متاح، والسماح به من الإعدادات.", "The microphone is off. You can count by touch, or allow it in Settings.")
+        case .noConnection: return L("ما أقدر أسمع الآن. تأكد من الإنترنت ومن تفعيل الإملاء في إعدادات لوحة المفاتيح. أحاول مرة ثانية…", "I can't hear right now. Check your connection, and that Dictation is on in Keyboard settings. Trying again…")
+        case .unavailable: return L("التعرّف على الصوت غير متاح. العد باللمس متاح.", "Voice recognition isn't available. You can count by touch.")
+        case .interrupted: return L("وقف الاستماع بسبب مكالمة أو تطبيق آخر، ويرجع بعدها.", "Listening paused for a call or another app. It will resume afterwards.")
+        case .idle: return L("اضغط «متابعة بالصوت» أو عدّ باللمس.", "Tap “Continue by voice”, or count by touch.")
+        case .listening: return model.heard.isEmpty ? L("سبّح بصوتك، وأنا أعد لك", "Say your dhikr, and I'll count") : L("سمعت: \(model.heard)", "Heard: \(model.heard)")
         }
     }
 
     private var controls: some View {
         VStack(spacing: 12) {
             if model.state.isFinished {
-                Button("من جديد") { model.reset() }.buttonStyle(FilledButton())
+                Button(L("من جديد", "Start over")) { model.reset() }.buttonStyle(FilledButton())
             } else {
-                Button(model.isListening ? "إيقاف" : "متابعة بالصوت") { model.togglePause() }.buttonStyle(FilledButton())
+                Button(model.isListening ? L("إيقاف", "Pause") : L("متابعة بالصوت", "Continue by voice")) { model.togglePause() }.buttonStyle(FilledButton())
                 HStack(spacing: 10) {
-                    Button("ناقص واحد") { model.adjust(-1) }.buttonStyle(OutlineButton())
-                    Button("من جديد") { model.reset() }.buttonStyle(OutlineButton())
+                    Button(L("ناقص واحد", "Minus one")) { model.adjust(-1) }.buttonStyle(OutlineButton())
+                    Button(L("من جديد", "Start over")) { model.reset() }.buttonStyle(OutlineButton())
                 }
             }
         }

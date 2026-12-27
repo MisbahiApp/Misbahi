@@ -1,0 +1,3 @@
+CFBundleDisplayName = "Misbahi";
+NSMicrophoneUsageDescription = "The microphone lets Misbahi hear your dhikr and count it without touching your phone. Nothing is recorded.";
+NSSpeechRecognitionUsageDescription = "Misbahi recognises the words of your dhikr to count them. On some phones Apple processes the audio.";

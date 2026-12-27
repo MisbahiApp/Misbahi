@@ -9,6 +9,7 @@ final class Announcer: NSObject {
     var onSpeaking: ((Bool) -> Void)?
 
     private let synthesizer = AVSpeechSynthesizer()
+    private let englishVoice = AVSpeechSynthesisVoice(language: "en-US")
     private let voice = AVSpeechSynthesisVoice(language: "ar-SA") ?? AVSpeechSynthesisVoice(language: "ar-001")
     private var player: AVAudioPlayer?
     private var token = 0
@@ -23,22 +24,22 @@ final class Announcer: NSObject {
     }
 
     /// Chime, vibration, then an optional short sentence.
-    func alert(_ sentence: String?, notification: String) {
+    func alert(_ sentence: String?, inEnglish: Bool = false, notification: String) {
         playChime()
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         if UIApplication.shared.applicationState != .active { notify(notification) }
-        guard let sentence, voice != nil else { return }
+        guard let sentence else { return }
         token += 1
         let current = token
         Task { @MainActor [weak self] in
             try? await Task.sleep(for: .seconds(0.9))
             guard let self, self.token == current else { return }
-            self.speak(sentence)
+            self.speak(sentence, inEnglish: inEnglish)
         }
     }
 
-    func speak(_ sentence: String) {
-        guard let voice else { return }
+    func speak(_ sentence: String, inEnglish: Bool = false) {
+        guard let voice = inEnglish ? englishVoice : voice else { return }
         token += 1
         synthesizer.stopSpeaking(at: .immediate)
         let utterance = AVSpeechUtterance(string: sentence)
@@ -63,7 +64,7 @@ final class Announcer: NSObject {
 
     private func notify(_ body: String) {
         let content = UNMutableNotificationContent()
-        content.title = "مسباحي"
+        content.title = L("مسباحي", "Misbahi")
         content.body = body
         content.sound = .default
         UNUserNotificationCenter.current().add(UNNotificationRequest(identifier: UUID().uuidString, content: content, trigger: nil))

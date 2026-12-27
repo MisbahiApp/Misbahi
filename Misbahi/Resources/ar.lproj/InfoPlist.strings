@@ -1,0 +1,3 @@
+CFBundleDisplayName = "مسباحي";
+NSMicrophoneUsageDescription = "نستخدم المايك عشان نسمع تسبيحك ونعدّه بدون لمس الجوال. ما نحفظ أي تسجيل.";
+NSSpeechRecognitionUsageDescription = "نتعرّف على كلمات الذكر عشان نعدّها. على بعض الأجهزة تتم المعالجة لدى Apple.";

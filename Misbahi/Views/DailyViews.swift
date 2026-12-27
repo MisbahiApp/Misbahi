@@ -5,17 +5,25 @@ struct VerseCard: View {
 
     var body: some View {
         VStack(spacing: 10) {
-            Text("\(verse.kind) اليوم").font(.footnote.weight(.semibold)).foregroundStyle(Theme.accent)
+            Text(verse.heading).font(.footnote.weight(.semibold)).foregroundStyle(Theme.accent)
             Text(verse.quoted)
                 .font(Theme.naskh(24))
                 .foregroundStyle(Theme.ink)
                 .lineSpacing(8)
                 .multilineTextAlignment(.center)
                 .fixedSize(horizontal: false, vertical: true)
+            if LanguageStore.shared.isEnglish {
+                Text(verse.textEn)
+                    .font(.body)
+                    .foregroundStyle(Theme.ink)
+                    .multilineTextAlignment(.center)
+                    .fixedSize(horizontal: false, vertical: true)
+                Text("Meaning of the verse, in our own words").font(.caption).foregroundStyle(Theme.soft)
+            }
             HStack(spacing: 14) {
                 Text(verse.source).font(.footnote).foregroundStyle(Theme.soft)
-                ShareLink(item: "\(verse.quoted)\n\(verse.source)") {
-                    Label("مشاركة", systemImage: "square.and.arrow.up").labelStyle(.iconOnly).frame(minWidth: 44, minHeight: 44)
+                ShareLink(item: verse.shareText) {
+                    Label(L("مشاركة", "Share"), systemImage: "square.and.arrow.up").labelStyle(.iconOnly).frame(minWidth: 44, minHeight: 44)
                 }
                 .buttonStyle(.borderless)
             }
@@ -35,7 +43,7 @@ struct NamesView: View {
     private var names: [DivineName] {
         let query = ArabicText.normalize(search)
         guard !query.isEmpty else { return DailyContent.shared.names }
-        return DailyContent.shared.names.filter { ArabicText.normalize($0.name + " " + $0.meaning).contains(query) }
+        return DailyContent.shared.names.filter { ArabicText.normalize([$0.name, $0.meaning, $0.nameEn, $0.meaningEn].joined(separator: " ")).contains(query) }
     }
 
     var body: some View {
@@ -51,7 +59,10 @@ struct NamesView: View {
                                     .foregroundStyle(Theme.ink)
                                     .multilineTextAlignment(.center)
                                     .minimumScaleFactor(0.6)
-                                Text(name.id.arabic).font(.caption2).foregroundStyle(Theme.soft)
+                                if LanguageStore.shared.isEnglish {
+                                    Text(name.nameEn).font(.caption).foregroundStyle(Theme.ink).multilineTextAlignment(.center)
+                                }
+                                Text(name.id.digits).font(.caption2).foregroundStyle(Theme.soft)
                             }
                             .padding(8)
                             .frame(maxWidth: .infinity, minHeight: 84)
@@ -60,16 +71,16 @@ struct NamesView: View {
                         .buttonStyle(.plain)
                     }
                 }
-                if names.isEmpty { Text("ما لقيت اسم بهذا البحث").foregroundStyle(Theme.soft) }
-                Text("ترتيب الأسماء من رواية الترمذي المشهورة. المعاني والتأملات كتابة مختصرة، وليست أحاديث.")
+                if names.isEmpty { Text(L("ما لقيت اسم بهذا البحث", "No name matches your search")).foregroundStyle(Theme.soft) }
+                Text(L("ترتيب الأسماء من رواية الترمذي المشهورة. المعاني والتأملات كتابة مختصرة، وليست أحاديث.", "The order follows the well-known narration in al-Tirmidhi. The meanings and reflections are our own short notes, not hadith."))
                     .font(.caption).foregroundStyle(Theme.soft)
             }
             .padding(16)
         }
         .background(Theme.backdrop.ignoresSafeArea())
-        .navigationTitle("أسماء الله الحسنى")
+        .navigationTitle(L("أسماء الله الحسنى", "The 99 Names of Allah"))
         .navigationBarTitleDisplayMode(.inline)
-        .searchable(text: $search, prompt: "البحث عن اسم أو معنى")
+        .searchable(text: $search, prompt: L("البحث عن اسم أو معنى", "Search for a name or meaning"))
         .onAppear { model.holdListening(true) }
         .onDisappear {
             model.holdListening(false)
@@ -86,11 +97,14 @@ struct NamesView: View {
 
     private var virtue: some View {
         VStack(spacing: 10) {
-            Text("﴿\(DailyContent.virtueVerse)﴾").font(Theme.naskh(23)).foregroundStyle(Theme.accent)
-            Text("الأعراف، من الآية \(180.arabic)").font(.caption).foregroundStyle(Theme.soft)
-            Text("قال رسول الله ﷺ: «\(DailyContent.virtueHadith)»").font(Theme.naskh(20)).foregroundStyle(Theme.ink)
-            Text("رواه البخاري ومسلم").font(.caption).foregroundStyle(Theme.soft)
-            Text("وإحصاؤها: معرفتها وفهم معانيها، والدعاء بها، والعمل بما تقتضيه.").font(.footnote).foregroundStyle(Theme.soft)
+            Text("\u{200F}﴿\(DailyContent.virtueVerse)﴾\u{200F}").font(Theme.naskh(23)).foregroundStyle(Theme.accent)
+            if LanguageStore.shared.isEnglish {
+                Text("The Most Beautiful Names belong to Allah, so call on Him by them.").foregroundStyle(Theme.ink)
+            }
+            Text(L("الأعراف، من الآية \(180.digits)", "From Al-A'raf, verse \(180.digits)")).font(.caption).foregroundStyle(Theme.soft)
+            Text(L("قال رسول الله ﷺ: «\(DailyContent.virtueHadith)»", "The Messenger of Allah ﷺ said that Allah has ninety-nine names, and whoever encompasses them will enter Paradise.")).font(Theme.naskh(20)).foregroundStyle(Theme.ink)
+            Text(L("رواه البخاري ومسلم", "Narrated by al-Bukhari and Muslim")).font(.caption).foregroundStyle(Theme.soft)
+            Text(L("وإحصاؤها: معرفتها وفهم معانيها، والدعاء بها، والعمل بما تقتضيه.", "To encompass them is to know them, understand them, call on Allah by them and live by them.")).font(.footnote).foregroundStyle(Theme.soft)
         }
         .multilineTextAlignment(.center)
         .frame(maxWidth: .infinity)
@@ -113,7 +127,7 @@ private struct NameDetail: View {
         ScrollView {
             VStack(spacing: 18) {
                 NameSummary(name: name)
-                Button("التسبيح بـ «\(name.call)»", action: count).buttonStyle(FilledButton())
+                Button(L("التسبيح بـ «\(name.call)»", "Repeat “\(name.callEn)”"), action: count).buttonStyle(FilledButton())
             }
             .multilineTextAlignment(.center)
             .frame(maxWidth: .infinity)

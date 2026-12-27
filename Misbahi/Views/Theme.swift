@@ -4,6 +4,16 @@ import UIKit
 
 /// A complete set of colours. Add a new one to `all` and it appears in Settings by itself.
 struct Palette: Identifiable, Equatable {
+    var displayName: String {
+        switch id {
+        case "rose": return L(name, "Rose")
+        case "roseNight": return L(name, "Rose night")
+        case "emerald": return L(name, "Green and antique gold")
+        case "turquoise": return L(name, "Turquoise")
+        default: return name
+        }
+    }
+
     let id: String
     let name: String
     let isLight: Bool
@@ -134,7 +144,10 @@ struct OpeningWords: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.5)
                 .padding(.vertical, 8)
-            Text("تقبّل الله صالح الأعمال")
+            if LanguageStore.shared.isEnglish {
+                Text("In the name of Allah, the Most Compassionate, the Most Merciful").font(.footnote).foregroundStyle(Theme.soft)
+            }
+            Text(L("تقبّل الله صالح الأعمال", "May Allah accept our good deeds"))
                 .font(Theme.naskh(22))
                 .foregroundStyle(Theme.soft)
         }
@@ -159,7 +172,7 @@ struct PalettePicker: View {
                             }
                             Capsule().fill(palette.tassel).frame(width: 14, height: 24).padding(.leading, 5)
                         }
-                        Text(palette.name).font(.footnote.weight(.medium)).foregroundStyle(palette.ink)
+                        Text(palette.displayName).multilineTextAlignment(.center).font(.footnote.weight(.medium)).foregroundStyle(palette.ink)
                     }
                     .frame(maxWidth: .infinity, minHeight: 84)
                     .background(LinearGradient(colors: [palette.ground, palette.ground2], startPoint: .top, endPoint: .bottom), in: RoundedRectangle(cornerRadius: 16))
@@ -168,6 +181,36 @@ struct PalettePicker: View {
                 .buttonStyle(.plain)
                 .accessibilityAddTraits(current == palette ? .isSelected : [])
             }
+        }
+    }
+}
+
+/// Arabic or English, each named in its own language.
+struct LanguagePicker: View {
+    var body: some View {
+        Picker(L("اللغة", "Language"), selection: Binding(
+            get: { LanguageStore.shared.isEnglish },
+            set: { LanguageStore.shared.choose(english: $0) }
+        )) {
+            Text("العربية").tag(false)
+            Text("English").tag(true)
+        }
+        .pickerStyle(.segmented)
+    }
+}
+
+/// Pronunciation and meaning under an Arabic dhikr. Shows nothing in Arabic.
+struct GlossText: View {
+    let text: String
+    var alignment: HorizontalAlignment = .leading
+
+    var body: some View {
+        if let gloss = Gloss.of(text) {
+            VStack(alignment: alignment, spacing: 2) {
+                Text(gloss.sound).font(.subheadline.weight(.medium)).foregroundStyle(Theme.ink)
+                Text(gloss.meaning).font(.footnote).foregroundStyle(Theme.soft)
+            }
+            .multilineTextAlignment(alignment == .center ? .center : .leading)
         }
     }
 }

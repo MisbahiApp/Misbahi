@@ -4,217 +4,289 @@
    "kind": "بشرى",
    "surah": "الشرح",
    "ref": "94:5",
-   "text": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا"
+   "text": "فَإِنَّ مَعَ الْعُسْرِ يُسْرًا",
+   "surahEn": "Ash-Sharh",
+   "textEn": "Truly, with hardship comes ease."
   },
   {
    "kind": "حكمة",
    "surah": "الرحمن",
    "ref": "55:60",
-   "text": "هَلْ جَزَاءُ الْإِحْسَانِ إِلَّا الْإِحْسَانُ"
+   "text": "هَلْ جَزَاءُ الْإِحْسَانِ إِلَّا الْإِحْسَانُ",
+   "surahEn": "Ar-Rahman",
+   "textEn": "Is the reward of goodness anything but goodness?"
   },
   {
    "kind": "بشرى",
    "surah": "البقرة",
    "ref": "2:186",
-   "text": "وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ ۖ فَلْيَسْتَجِيبُوا لِي وَلْيُؤْمِنُوا بِي لَعَلَّهُمْ يَرْشُدُونَ"
+   "text": "وَإِذَا سَأَلَكَ عِبَادِي عَنِّي فَإِنِّي قَرِيبٌ ۖ أُجِيبُ دَعْوَةَ الدَّاعِ إِذَا دَعَانِ ۖ فَلْيَسْتَجِيبُوا لِي وَلْيُؤْمِنُوا بِي لَعَلَّهُمْ يَرْشُدُونَ",
+   "surahEn": "Al-Baqarah",
+   "textEn": "When My servants ask you about Me, I am near. I answer the call of the one who calls when they call on Me. So let them respond to Me and believe in Me, so that they may be rightly guided."
   },
   {
    "kind": "حكمة",
    "surah": "فصلت",
    "ref": "41:34",
-   "text": "وَلَا تَسْتَوِي الْحَسَنَةُ وَلَا السَّيِّئَةُ ۚ ادْفَعْ بِالَّتِي هِيَ أَحْسَنُ فَإِذَا الَّذِي بَيْنَكَ وَبَيْنَهُ عَدَاوَةٌ كَأَنَّهُ وَلِيٌّ حَمِيمٌ"
+   "text": "وَلَا تَسْتَوِي الْحَسَنَةُ وَلَا السَّيِّئَةُ ۚ ادْفَعْ بِالَّتِي هِيَ أَحْسَنُ فَإِذَا الَّذِي بَيْنَكَ وَبَيْنَهُ عَدَاوَةٌ كَأَنَّهُ وَلِيٌّ حَمِيمٌ",
+   "surahEn": "Fussilat",
+   "textEn": "Good and evil are not equal. Answer with what is better, and the one who was your enemy may become like a close friend."
   },
   {
    "kind": "بشرى",
    "surah": "الرعد",
    "ref": "13:28",
-   "text": "الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُمْ بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ"
+   "text": "الَّذِينَ آمَنُوا وَتَطْمَئِنُّ قُلُوبُهُمْ بِذِكْرِ اللَّهِ ۗ أَلَا بِذِكْرِ اللَّهِ تَطْمَئِنُّ الْقُلُوبُ",
+   "surahEn": "Ar-Ra'd",
+   "textEn": "Those who believe and whose hearts find rest in the remembrance of Allah. Surely, in the remembrance of Allah hearts find rest."
   },
   {
    "kind": "حكمة",
    "surah": "البقرة",
    "ref": "2:263",
-   "text": "قَوْلٌ مَعْرُوفٌ وَمَغْفِرَةٌ خَيْرٌ مِنْ صَدَقَةٍ يَتْبَعُهَا أَذًى ۗ وَاللَّهُ غَنِيٌّ حَلِيمٌ"
+   "text": "قَوْلٌ مَعْرُوفٌ وَمَغْفِرَةٌ خَيْرٌ مِنْ صَدَقَةٍ يَتْبَعُهَا أَذًى ۗ وَاللَّهُ غَنِيٌّ حَلِيمٌ",
+   "surahEn": "Al-Baqarah",
+   "textEn": "A kind word and forgiveness are better than charity followed by hurt. Allah is Self-Sufficient, Forbearing."
   },
   {
    "kind": "بشرى",
    "surah": "الزمر",
    "ref": "39:53",
-   "text": "قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا ۚ إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ"
+   "text": "قُلْ يَا عِبَادِيَ الَّذِينَ أَسْرَفُوا عَلَىٰ أَنْفُسِهِمْ لَا تَقْنَطُوا مِنْ رَحْمَةِ اللَّهِ ۚ إِنَّ اللَّهَ يَغْفِرُ الذُّنُوبَ جَمِيعًا ۚ إِنَّهُ هُوَ الْغَفُورُ الرَّحِيمُ",
+   "surahEn": "Az-Zumar",
+   "textEn": "Say: O My servants who have wronged themselves, do not despair of the mercy of Allah. Allah forgives all sins. He is the Forgiving, the Merciful."
   },
   {
    "kind": "حكمة",
    "surah": "الزلزلة",
    "ref": "99:7",
-   "text": "فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ"
+   "text": "فَمَنْ يَعْمَلْ مِثْقَالَ ذَرَّةٍ خَيْرًا يَرَهُ",
+   "surahEn": "Az-Zalzalah",
+   "textEn": "Whoever does an atom's weight of good will see it."
   },
   {
    "kind": "بشرى",
    "surah": "الضحى",
    "ref": "93:5",
-   "text": "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ"
+   "text": "وَلَسَوْفَ يُعْطِيكَ رَبُّكَ فَتَرْضَىٰ",
+   "surahEn": "Ad-Duha",
+   "textEn": "Your Lord will surely give to you, and you will be pleased."
   },
   {
    "kind": "حكمة",
    "surah": "آل عمران",
    "ref": "3:92",
-   "text": "لَنْ تَنَالُوا الْبِرَّ حَتَّىٰ تُنْفِقُوا مِمَّا تُحِبُّونَ ۚ وَمَا تُنْفِقُوا مِنْ شَيْءٍ فَإِنَّ اللَّهَ بِهِ عَلِيمٌ"
+   "text": "لَنْ تَنَالُوا الْبِرَّ حَتَّىٰ تُنْفِقُوا مِمَّا تُحِبُّونَ ۚ وَمَا تُنْفِقُوا مِنْ شَيْءٍ فَإِنَّ اللَّهَ بِهِ عَلِيمٌ",
+   "surahEn": "Al 'Imran",
+   "textEn": "You will not reach true goodness until you give from what you love. Whatever you give, Allah knows it well."
   },
   {
    "kind": "بشرى",
    "surah": "النحل",
    "ref": "16:97",
-   "text": "مَنْ عَمِلَ صَالِحًا مِنْ ذَكَرٍ أَوْ أُنْثَىٰ وَهُوَ مُؤْمِنٌ فَلَنُحْيِيَنَّهُ حَيَاةً طَيِّبَةً ۖ وَلَنَجْزِيَنَّهُمْ أَجْرَهُمْ بِأَحْسَنِ مَا كَانُوا يَعْمَلُونَ"
+   "text": "مَنْ عَمِلَ صَالِحًا مِنْ ذَكَرٍ أَوْ أُنْثَىٰ وَهُوَ مُؤْمِنٌ فَلَنُحْيِيَنَّهُ حَيَاةً طَيِّبَةً ۖ وَلَنَجْزِيَنَّهُمْ أَجْرَهُمْ بِأَحْسَنِ مَا كَانُوا يَعْمَلُونَ",
+   "surahEn": "An-Nahl",
+   "textEn": "Whoever does good, man or woman, and is a believer, We will give them a good life, and We will reward them by the best of what they used to do."
   },
   {
    "kind": "حكمة",
    "surah": "لقمان",
    "ref": "31:18",
-   "text": "وَلَا تُصَعِّرْ خَدَّكَ لِلنَّاسِ وَلَا تَمْشِ فِي الْأَرْضِ مَرَحًا ۖ إِنَّ اللَّهَ لَا يُحِبُّ كُلَّ مُخْتَالٍ فَخُورٍ"
+   "text": "وَلَا تُصَعِّرْ خَدَّكَ لِلنَّاسِ وَلَا تَمْشِ فِي الْأَرْضِ مَرَحًا ۖ إِنَّ اللَّهَ لَا يُحِبُّ كُلَّ مُخْتَالٍ فَخُورٍ",
+   "surahEn": "Luqman",
+   "textEn": "Do not turn your cheek from people in pride, nor walk the earth with arrogance. Allah does not love the conceited and boastful."
   },
   {
    "kind": "بشرى",
    "surah": "البقرة",
    "ref": "2:152",
-   "text": "فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ"
+   "text": "فَاذْكُرُونِي أَذْكُرْكُمْ وَاشْكُرُوا لِي وَلَا تَكْفُرُونِ",
+   "surahEn": "Al-Baqarah",
+   "textEn": "Remember Me and I will remember you. Be thankful to Me, and do not be ungrateful to Me."
   },
   {
    "kind": "حكمة",
    "surah": "الحجرات",
    "ref": "49:13",
-   "text": "يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُمْ مِنْ ذَكَرٍ وَأُنْثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا ۚ إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ ۚ إِنَّ اللَّهَ عَلِيمٌ خَبِيرٌ"
+   "text": "يَا أَيُّهَا النَّاسُ إِنَّا خَلَقْنَاكُمْ مِنْ ذَكَرٍ وَأُنْثَىٰ وَجَعَلْنَاكُمْ شُعُوبًا وَقَبَائِلَ لِتَعَارَفُوا ۚ إِنَّ أَكْرَمَكُمْ عِنْدَ اللَّهِ أَتْقَاكُمْ ۚ إِنَّ اللَّهَ عَلِيمٌ خَبِيرٌ",
+   "surahEn": "Al-Hujurat",
+   "textEn": "O people, We created you from a male and a female, and made you nations and tribes so that you may know one another. The most honoured of you with Allah is the most mindful of Him. Allah is All-Knowing, All-Aware."
   },
   {
    "kind": "بشرى",
    "surah": "فصلت",
    "ref": "41:30",
-   "text": "إِنَّ الَّذِينَ قَالُوا رَبُّنَا اللَّهُ ثُمَّ اسْتَقَامُوا تَتَنَزَّلُ عَلَيْهِمُ الْمَلَائِكَةُ أَلَّا تَخَافُوا وَلَا تَحْزَنُوا وَأَبْشِرُوا بِالْجَنَّةِ الَّتِي كُنْتُمْ تُوعَدُونَ"
+   "text": "إِنَّ الَّذِينَ قَالُوا رَبُّنَا اللَّهُ ثُمَّ اسْتَقَامُوا تَتَنَزَّلُ عَلَيْهِمُ الْمَلَائِكَةُ أَلَّا تَخَافُوا وَلَا تَحْزَنُوا وَأَبْشِرُوا بِالْجَنَّةِ الَّتِي كُنْتُمْ تُوعَدُونَ",
+   "surahEn": "Fussilat",
+   "textEn": "Those who say \"Our Lord is Allah\" and then stay steadfast, the angels come down to them: Do not fear and do not grieve, and rejoice in the Garden you were promised."
   },
   {
    "kind": "حكمة",
    "surah": "النجم",
    "ref": "53:39",
-   "text": "وَأَنْ لَيْسَ لِلْإِنْسَانِ إِلَّا مَا سَعَىٰ"
+   "text": "وَأَنْ لَيْسَ لِلْإِنْسَانِ إِلَّا مَا سَعَىٰ",
+   "surahEn": "An-Najm",
+   "textEn": "A person will have only what they strive for."
   },
   {
    "kind": "بشرى",
    "surah": "الأنبياء",
    "ref": "21:88",
-   "text": "فَاسْتَجَبْنَا لَهُ وَنَجَّيْنَاهُ مِنَ الْغَمِّ ۚ وَكَذَٰلِكَ نُنْجِي الْمُؤْمِنِينَ"
+   "text": "فَاسْتَجَبْنَا لَهُ وَنَجَّيْنَاهُ مِنَ الْغَمِّ ۚ وَكَذَٰلِكَ نُنْجِي الْمُؤْمِنِينَ",
+   "surahEn": "Al-Anbiya",
+   "textEn": "So We answered him and saved him from distress. This is how We save the believers."
   },
   {
    "kind": "حكمة",
    "surah": "الأعراف",
    "ref": "7:199",
-   "text": "خُذِ الْعَفْوَ وَأْمُرْ بِالْعُرْفِ وَأَعْرِضْ عَنِ الْجَاهِلِينَ"
+   "text": "خُذِ الْعَفْوَ وَأْمُرْ بِالْعُرْفِ وَأَعْرِضْ عَنِ الْجَاهِلِينَ",
+   "surahEn": "Al-A'raf",
+   "textEn": "Accept what comes easily from people, call to what is right, and turn away from the ignorant."
   },
   {
    "kind": "بشرى",
    "surah": "الشورى",
    "ref": "42:19",
-   "text": "اللَّهُ لَطِيفٌ بِعِبَادِهِ يَرْزُقُ مَنْ يَشَاءُ ۖ وَهُوَ الْقَوِيُّ الْعَزِيزُ"
+   "text": "اللَّهُ لَطِيفٌ بِعِبَادِهِ يَرْزُقُ مَنْ يَشَاءُ ۖ وَهُوَ الْقَوِيُّ الْعَزِيزُ",
+   "surahEn": "Ash-Shura",
+   "textEn": "Allah is gentle with His servants. He provides for whom He wills, and He is the Strong, the Mighty."
   },
   {
    "kind": "حكمة",
    "surah": "النحل",
    "ref": "16:90",
-   "text": "إِنَّ اللَّهَ يَأْمُرُ بِالْعَدْلِ وَالْإِحْسَانِ وَإِيتَاءِ ذِي الْقُرْبَىٰ وَيَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنْكَرِ وَالْبَغْيِ ۚ يَعِظُكُمْ لَعَلَّكُمْ تَذَكَّرُونَ"
+   "text": "إِنَّ اللَّهَ يَأْمُرُ بِالْعَدْلِ وَالْإِحْسَانِ وَإِيتَاءِ ذِي الْقُرْبَىٰ وَيَنْهَىٰ عَنِ الْفَحْشَاءِ وَالْمُنْكَرِ وَالْبَغْيِ ۚ يَعِظُكُمْ لَعَلَّكُمْ تَذَكَّرُونَ",
+   "surahEn": "An-Nahl",
+   "textEn": "Allah commands justice, goodness, and giving to relatives, and He forbids indecency, wrongdoing and oppression. He counsels you so that you may take heed."
   },
   {
    "kind": "بشرى",
    "surah": "غافر",
    "ref": "40:60",
-   "text": "وَقَالَ رَبُّكُمُ ادْعُونِي أَسْتَجِبْ لَكُمْ ۚ إِنَّ الَّذِينَ يَسْتَكْبِرُونَ عَنْ عِبَادَتِي سَيَدْخُلُونَ جَهَنَّمَ دَاخِرِينَ"
+   "text": "وَقَالَ رَبُّكُمُ ادْعُونِي أَسْتَجِبْ لَكُمْ ۚ إِنَّ الَّذِينَ يَسْتَكْبِرُونَ عَنْ عِبَادَتِي سَيَدْخُلُونَ جَهَنَّمَ دَاخِرِينَ",
+   "surahEn": "Ghafir",
+   "textEn": "Your Lord says: Call on Me and I will answer you. Those too proud to worship Me will enter Hell, humbled."
   },
   {
    "kind": "حكمة",
    "surah": "الإسراء",
    "ref": "17:53",
-   "text": "وَقُلْ لِعِبَادِي يَقُولُوا الَّتِي هِيَ أَحْسَنُ ۚ إِنَّ الشَّيْطَانَ يَنْزَغُ بَيْنَهُمْ ۚ إِنَّ الشَّيْطَانَ كَانَ لِلْإِنْسَانِ عَدُوًّا مُبِينًا"
+   "text": "وَقُلْ لِعِبَادِي يَقُولُوا الَّتِي هِيَ أَحْسَنُ ۚ إِنَّ الشَّيْطَانَ يَنْزَغُ بَيْنَهُمْ ۚ إِنَّ الشَّيْطَانَ كَانَ لِلْإِنْسَانِ عَدُوًّا مُبِينًا",
+   "surahEn": "Al-Isra",
+   "textEn": "Tell My servants to say what is best. Satan stirs up discord between them. Satan is a clear enemy to humankind."
   },
   {
    "kind": "بشرى",
    "surah": "يونس",
    "ref": "10:62",
-   "text": "أَلَا إِنَّ أَوْلِيَاءَ اللَّهِ لَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ"
+   "text": "أَلَا إِنَّ أَوْلِيَاءَ اللَّهِ لَا خَوْفٌ عَلَيْهِمْ وَلَا هُمْ يَحْزَنُونَ",
+   "surahEn": "Yunus",
+   "textEn": "The close friends of Allah have nothing to fear, nor will they grieve."
   },
   {
    "kind": "حكمة",
    "surah": "الفرقان",
    "ref": "25:63",
-   "text": "وَعِبَادُ الرَّحْمَٰنِ الَّذِينَ يَمْشُونَ عَلَى الْأَرْضِ هَوْنًا وَإِذَا خَاطَبَهُمُ الْجَاهِلُونَ قَالُوا سَلَامًا"
+   "text": "وَعِبَادُ الرَّحْمَٰنِ الَّذِينَ يَمْشُونَ عَلَى الْأَرْضِ هَوْنًا وَإِذَا خَاطَبَهُمُ الْجَاهِلُونَ قَالُوا سَلَامًا",
+   "surahEn": "Al-Furqan",
+   "textEn": "The servants of the Most Merciful are those who walk gently on the earth, and when the ignorant address them, they answer with peace."
   },
   {
    "kind": "بشرى",
    "surah": "مريم",
    "ref": "19:96",
-   "text": "إِنَّ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ سَيَجْعَلُ لَهُمُ الرَّحْمَٰنُ وُدًّا"
+   "text": "إِنَّ الَّذِينَ آمَنُوا وَعَمِلُوا الصَّالِحَاتِ سَيَجْعَلُ لَهُمُ الرَّحْمَٰنُ وُدًّا",
+   "surahEn": "Maryam",
+   "textEn": "Those who believe and do good deeds, the Most Merciful will place love for them."
   },
   {
    "kind": "حكمة",
    "surah": "الحشر",
    "ref": "59:18",
-   "text": "يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَلْتَنْظُرْ نَفْسٌ مَا قَدَّمَتْ لِغَدٍ ۖ وَاتَّقُوا اللَّهَ ۚ إِنَّ اللَّهَ خَبِيرٌ بِمَا تَعْمَلُونَ"
+   "text": "يَا أَيُّهَا الَّذِينَ آمَنُوا اتَّقُوا اللَّهَ وَلْتَنْظُرْ نَفْسٌ مَا قَدَّمَتْ لِغَدٍ ۖ وَاتَّقُوا اللَّهَ ۚ إِنَّ اللَّهَ خَبِيرٌ بِمَا تَعْمَلُونَ",
+   "surahEn": "Al-Hashr",
+   "textEn": "O you who believe, be mindful of Allah, and let every soul look to what it has sent ahead for tomorrow. Be mindful of Allah; Allah is well aware of what you do."
   },
   {
    "kind": "بشرى",
    "surah": "النساء",
    "ref": "4:110",
-   "text": "وَمَنْ يَعْمَلْ سُوءًا أَوْ يَظْلِمْ نَفْسَهُ ثُمَّ يَسْتَغْفِرِ اللَّهَ يَجِدِ اللَّهَ غَفُورًا رَحِيمًا"
+   "text": "وَمَنْ يَعْمَلْ سُوءًا أَوْ يَظْلِمْ نَفْسَهُ ثُمَّ يَسْتَغْفِرِ اللَّهَ يَجِدِ اللَّهَ غَفُورًا رَحِيمًا",
+   "surahEn": "An-Nisa",
+   "textEn": "Whoever does wrong or wrongs themselves, then asks Allah for forgiveness, will find Allah Forgiving, Merciful."
   },
   {
    "kind": "حكمة",
    "surah": "إبراهيم",
    "ref": "14:7",
-   "text": "وَإِذْ تَأَذَّنَ رَبُّكُمْ لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ ۖ وَلَئِنْ كَفَرْتُمْ إِنَّ عَذَابِي لَشَدِيدٌ"
+   "text": "وَإِذْ تَأَذَّنَ رَبُّكُمْ لَئِنْ شَكَرْتُمْ لَأَزِيدَنَّكُمْ ۖ وَلَئِنْ كَفَرْتُمْ إِنَّ عَذَابِي لَشَدِيدٌ",
+   "surahEn": "Ibrahim",
+   "textEn": "Your Lord proclaimed: If you are thankful, I will surely give you more; but if you are ungrateful, My punishment is severe."
   },
   {
    "kind": "بشرى",
    "surah": "الأحزاب",
    "ref": "33:43",
-   "text": "هُوَ الَّذِي يُصَلِّي عَلَيْكُمْ وَمَلَائِكَتُهُ لِيُخْرِجَكُمْ مِنَ الظُّلُمَاتِ إِلَى النُّورِ ۚ وَكَانَ بِالْمُؤْمِنِينَ رَحِيمًا"
+   "text": "هُوَ الَّذِي يُصَلِّي عَلَيْكُمْ وَمَلَائِكَتُهُ لِيُخْرِجَكُمْ مِنَ الظُّلُمَاتِ إِلَى النُّورِ ۚ وَكَانَ بِالْمُؤْمِنِينَ رَحِيمًا",
+   "surahEn": "Al-Ahzab",
+   "textEn": "He is the One who sends blessings upon you, as do His angels, to bring you out of darkness into light. He is ever Merciful to the believers."
   },
   {
    "kind": "حكمة",
    "surah": "هود",
    "ref": "11:114",
-   "text": "وَأَقِمِ الصَّلَاةَ طَرَفَيِ النَّهَارِ وَزُلَفًا مِنَ اللَّيْلِ ۚ إِنَّ الْحَسَنَاتِ يُذْهِبْنَ السَّيِّئَاتِ ۚ ذَٰلِكَ ذِكْرَىٰ لِلذَّاكِرِينَ"
+   "text": "وَأَقِمِ الصَّلَاةَ طَرَفَيِ النَّهَارِ وَزُلَفًا مِنَ اللَّيْلِ ۚ إِنَّ الْحَسَنَاتِ يُذْهِبْنَ السَّيِّئَاتِ ۚ ذَٰلِكَ ذِكْرَىٰ لِلذَّاكِرِينَ",
+   "surahEn": "Hud",
+   "textEn": "Establish prayer at the two ends of the day and in the first hours of the night. Good deeds wipe out bad deeds. This is a reminder for those who remember."
   },
   {
    "kind": "بشرى",
    "surah": "آل عمران",
    "ref": "3:139",
-   "text": "وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنْتُمُ الْأَعْلَوْنَ إِنْ كُنْتُمْ مُؤْمِنِينَ"
+   "text": "وَلَا تَهِنُوا وَلَا تَحْزَنُوا وَأَنْتُمُ الْأَعْلَوْنَ إِنْ كُنْتُمْ مُؤْمِنِينَ",
+   "surahEn": "Al 'Imran",
+   "textEn": "Do not lose heart and do not grieve; you will have the upper hand, if you are believers."
   },
   {
    "kind": "حكمة",
    "surah": "البقرة",
    "ref": "2:153",
-   "text": "يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ"
+   "text": "يَا أَيُّهَا الَّذِينَ آمَنُوا اسْتَعِينُوا بِالصَّبْرِ وَالصَّلَاةِ ۚ إِنَّ اللَّهَ مَعَ الصَّابِرِينَ",
+   "surahEn": "Al-Baqarah",
+   "textEn": "O you who believe, seek help in patience and prayer. Allah is with the patient."
   },
   {
    "kind": "بشرى",
    "surah": "العنكبوت",
    "ref": "29:69",
-   "text": "وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا ۚ وَإِنَّ اللَّهَ لَمَعَ الْمُحْسِنِينَ"
+   "text": "وَالَّذِينَ جَاهَدُوا فِينَا لَنَهْدِيَنَّهُمْ سُبُلَنَا ۚ وَإِنَّ اللَّهَ لَمَعَ الْمُحْسِنِينَ",
+   "surahEn": "Al-'Ankabut",
+   "textEn": "Those who strive for Us, We will surely guide them to Our paths. Allah is with those who do good."
   },
   {
    "kind": "حكمة",
    "surah": "التغابن",
    "ref": "64:11",
-   "text": "مَا أَصَابَ مِنْ مُصِيبَةٍ إِلَّا بِإِذْنِ اللَّهِ ۗ وَمَنْ يُؤْمِنْ بِاللَّهِ يَهْدِ قَلْبَهُ ۚ وَاللَّهُ بِكُلِّ شَيْءٍ عَلِيمٌ"
+   "text": "مَا أَصَابَ مِنْ مُصِيبَةٍ إِلَّا بِإِذْنِ اللَّهِ ۗ وَمَنْ يُؤْمِنْ بِاللَّهِ يَهْدِ قَلْبَهُ ۚ وَاللَّهُ بِكُلِّ شَيْءٍ عَلِيمٌ",
+   "surahEn": "At-Taghabun",
+   "textEn": "No calamity strikes except by the permission of Allah. Whoever believes in Allah, He guides their heart. Allah knows all things."
   },
   {
    "kind": "بشرى",
    "surah": "طه",
    "ref": "20:82",
-   "text": "وَإِنِّي لَغَفَّارٌ لِمَنْ تَابَ وَآمَنَ وَعَمِلَ صَالِحًا ثُمَّ اهْتَدَىٰ"
+   "text": "وَإِنِّي لَغَفَّارٌ لِمَنْ تَابَ وَآمَنَ وَعَمِلَ صَالِحًا ثُمَّ اهْتَدَىٰ",
+   "surahEn": "Ta-Ha",
+   "textEn": "I am most forgiving to whoever repents, believes, does good, and then stays on the right path."
   },
   {
    "kind": "بشرى",
    "surah": "النحل",
    "ref": "16:128",
-   "text": "إِنَّ اللَّهَ مَعَ الَّذِينَ اتَّقَوْا وَالَّذِينَ هُمْ مُحْسِنُونَ"
+   "text": "إِنَّ اللَّهَ مَعَ الَّذِينَ اتَّقَوْا وَالَّذِينَ هُمْ مُحْسِنُونَ",
+   "surahEn": "An-Nahl",
+   "textEn": "Allah is with those who are mindful of Him and those who do good."
   }
  ],
  "names": [
@@ -224,7 +296,12 @@
    "call": "يا الله",
    "meaning": "الإله المعبود بحق، وهو الاسم الجامع لكل صفات الكمال",
    "reflection": "نداء يناسب كل حاجة، فكل دعاء يبدأ به",
-   "effect": "يجمع القلب على الله، ويهدأ معه شتات الفكر"
+   "effect": "يجمع القلب على الله، ويهدأ معه شتات الفكر",
+   "nameEn": "Allah",
+   "meaningEn": "The One God, worthy of all worship; the name that gathers every perfection",
+   "effectEn": "Gathers the heart on Allah and quiets scattered thoughts",
+   "reflectionEn": "Every need can begin with this name",
+   "callEn": "Ya Allah"
   },
   {
    "id": 2,
@@ -232,7 +309,12 @@
    "call": "يا رحمن",
    "meaning": "الذي وسعت رحمته كل شيء",
    "reflection": "تُطلب به الرحمة، ويُرحم به الخلق",
-   "effect": "يوسّع الأمل في الصدر، ويليّن القلب على الناس"
+   "effect": "يوسّع الأمل في الصدر، ويليّن القلب على الناس",
+   "nameEn": "Ar-Rahman",
+   "meaningEn": "The One whose mercy reaches everything",
+   "effectEn": "Widens hope in the chest and softens us towards others",
+   "reflectionEn": "Ask Him for mercy, and show mercy to people",
+   "callEn": "Ya Rahman"
   },
   {
    "id": 3,
@@ -240,7 +322,12 @@
    "call": "يا رحيم",
    "meaning": "الذي يخص عباده المؤمنين برحمته الدائمة",
    "reflection": "يفتح باب الرجاء مهما كثر التقصير",
-   "effect": "يخفف القسوة على النفس، ويفتح باب الرجاء"
+   "effect": "يخفف القسوة على النفس، ويفتح باب الرجاء",
+   "nameEn": "Ar-Rahim",
+   "meaningEn": "The One who gives the believers lasting mercy",
+   "effectEn": "Eases harshness towards ourselves and opens the door to hope",
+   "reflectionEn": "Keep hoping, however much you have fallen short",
+   "callEn": "Ya Rahim"
   },
   {
    "id": 4,
@@ -248,7 +335,12 @@
    "call": "يا ملك",
    "meaning": "المالك لكل شيء، المتصرف فيه بلا منازع",
    "reflection": "من عرفه لم يتعلق قلبه بغيره",
-   "effect": "يصغّر في العين ما كان كبيراً من هموم الدنيا"
+   "effect": "يصغّر في العين ما كان كبيراً من هموم الدنيا",
+   "nameEn": "Al-Malik",
+   "meaningEn": "The Owner and Ruler of all things, with no rival",
+   "effectEn": "Makes the worries of this world look smaller",
+   "reflectionEn": "Do not tie your heart to anyone but Him",
+   "callEn": "Ya Malik"
   },
   {
    "id": 5,
@@ -256,7 +348,12 @@
    "call": "يا قدوس",
    "meaning": "المنزّه عن كل نقص وعيب",
    "reflection": "يدعو إلى تطهير القلب واللسان",
-   "effect": "يوقظ الرغبة في نقاء القلب وترك ما يعكّره"
+   "effect": "يوقظ الرغبة في نقاء القلب وترك ما يعكّره",
+   "nameEn": "Al-Quddus",
+   "meaningEn": "The Pure, free of every fault",
+   "effectEn": "Wakes a wish for a cleaner heart",
+   "reflectionEn": "Keep your heart and your words clean",
+   "callEn": "Ya Quddus"
   },
   {
    "id": 6,
@@ -264,7 +361,12 @@
    "call": "يا سلام",
    "meaning": "السالم من كل نقص، ومنه السلامة والأمان لخلقه",
    "reflection": "يُطلب به الأمان، ويُنشر به السلام بين الناس",
-   "effect": "يهدّئ القلق، ويجعل السلام أول ما نقابل به غيرنا"
+   "effect": "يهدّئ القلق، ويجعل السلام أول ما نقابل به غيرنا",
+   "nameEn": "As-Salam",
+   "meaningEn": "The Flawless, from whom peace and safety come",
+   "effectEn": "Calms worry and makes peace the first thing we offer others",
+   "reflectionEn": "Ask Him for safety, and spread peace",
+   "callEn": "Ya Salam"
   },
   {
    "id": 7,
@@ -272,7 +374,12 @@
    "call": "يا مؤمن",
    "meaning": "الذي يؤمّن عباده من الخوف ويصدّق رسله ووعده",
    "reflection": "يُسأل الأمان عند الخوف",
-   "effect": "يذكّر أن الأمان من الله، فيخف الخوف"
+   "effect": "يذكّر أن الأمان من الله، فيخف الخوف",
+   "nameEn": "Al-Mu'min",
+   "meaningEn": "The One who gives safety and keeps His promise",
+   "effectEn": "Reminds us that safety comes from Allah, so fear grows lighter",
+   "reflectionEn": "Turn to Him when you are afraid",
+   "callEn": "Ya Mu'min"
   },
   {
    "id": 8,
@@ -280,7 +387,12 @@
    "call": "يا مهيمن",
    "meaning": "الرقيب الحافظ الشاهد على كل شيء",
    "reflection": "يورث المراقبة في السر والعلن",
-   "effect": "يقوّي الشعور أن الله مطّلع وحافظ، فينضبط السلوك"
+   "effect": "يقوّي الشعور أن الله مطّلع وحافظ، فينضبط السلوك",
+   "nameEn": "Al-Muhaymin",
+   "meaningEn": "The Watchful Guardian over all things",
+   "effectEn": "Strengthens the sense that Allah sees and protects",
+   "reflectionEn": "Be the same person in private and in public",
+   "callEn": "Ya Muhaymin"
   },
   {
    "id": 9,
@@ -288,7 +400,12 @@
    "call": "يا عزيز",
    "meaning": "الغالب الذي لا يُغلب، المنيع القوي",
    "reflection": "تُطلب به العزة، فهي منه وحده",
-   "effect": "يرفع النفس عن التذلل لغير الله"
+   "effect": "يرفع النفس عن التذلل لغير الله",
+   "nameEn": "Al-Aziz",
+   "meaningEn": "The Mighty, who is never overcome",
+   "effectEn": "Lifts us above humbling ourselves to anyone but Allah",
+   "reflectionEn": "Seek honour from Him alone",
+   "callEn": "Ya Aziz"
   },
   {
    "id": 10,
@@ -296,7 +413,12 @@
    "call": "يا جبار",
    "meaning": "العالي القاهر، الذي يجبر كسر الضعيف",
    "reflection": "يُدعى به لجبر الخاطر والكسر",
-   "effect": "يواسي القلب المنكسر بأن جبره عند الله"
+   "effect": "يواسي القلب المنكسر بأن جبره عند الله",
+   "nameEn": "Al-Jabbar",
+   "meaningEn": "The Compeller, who also mends what is broken",
+   "effectEn": "Comforts a broken heart, for its mending is with Allah",
+   "reflectionEn": "Ask Him to mend what hurts",
+   "callEn": "Ya Jabbar"
   },
   {
    "id": 11,
@@ -304,7 +426,12 @@
    "call": "يا متكبر",
    "meaning": "المتعالي عن صفات الخلق، له الكبرياء وحده",
    "reflection": "يدعو إلى التواضع، فالكبرياء لله وحده",
-   "effect": "يكسر الغرور، ويعيد النفس إلى تواضعها"
+   "effect": "يكسر الغرور، ويعيد النفس إلى تواضعها",
+   "nameEn": "Al-Mutakabbir",
+   "meaningEn": "The Supreme, to whom all greatness belongs",
+   "effectEn": "Breaks vanity and brings us back to humility",
+   "reflectionEn": "Stay humble, for greatness is His alone",
+   "callEn": "Ya Mutakabbir"
   },
   {
    "id": 12,
@@ -312,7 +439,12 @@
    "call": "يا خالق",
    "meaning": "الموجد للأشياء من العدم على تقدير وحكمة",
    "reflection": "يفتح باب التفكر في الخلق",
-   "effect": "ينبّه العين إلى جمال الخلق من حولها"
+   "effect": "ينبّه العين إلى جمال الخلق من حولها",
+   "nameEn": "Al-Khaliq",
+   "meaningEn": "The Creator, who brings things into being with wisdom",
+   "effectEn": "Opens our eyes to the beauty of creation",
+   "reflectionEn": "Take a moment to reflect on what He made",
+   "callEn": "Ya Khaliq"
   },
   {
    "id": 13,
@@ -320,7 +452,12 @@
    "call": "يا بارئ",
    "meaning": "الذي أنشأ الخلق وميّز بعضه عن بعض",
    "reflection": "يذكّر بنعمة الخِلقة السليمة وشكرها",
-   "effect": "يذكّر بنعمة الجسد، فيزيد الشكر عليها"
+   "effect": "يذكّر بنعمة الجسد، فيزيد الشكر عليها",
+   "nameEn": "Al-Bari'",
+   "meaningEn": "The Maker, who gave each creature its own nature",
+   "effectEn": "Reminds us of the gift of our bodies",
+   "reflectionEn": "Thank Him for your health",
+   "callEn": "Ya Bari'"
   },
   {
    "id": 14,
@@ -328,7 +465,12 @@
    "call": "يا مصور",
    "meaning": "الذي أعطى كل مخلوق صورته الخاصة",
    "reflection": "يورث الرضا بما صوّر الله",
-   "effect": "يعين على الرضا بالشكل والخِلقة"
+   "effect": "يعين على الرضا بالشكل والخِلقة",
+   "nameEn": "Al-Musawwir",
+   "meaningEn": "The Fashioner, who gave each creature its form",
+   "effectEn": "Helps us accept how we were made",
+   "reflectionEn": "Be content with the form He chose for you",
+   "callEn": "Ya Musawwir"
   },
   {
    "id": 15,
@@ -336,7 +478,12 @@
    "call": "يا غفار",
    "meaning": "الذي يغفر الذنوب مرة بعد مرة",
    "reflection": "يُدعى به كلما تكرر الذنب وتجددت التوبة",
-   "effect": "يشجّع على العودة بعد كل ذنب بلا يأس"
+   "effect": "يشجّع على العودة بعد كل ذنب بلا يأس",
+   "nameEn": "Al-Ghaffar",
+   "meaningEn": "The One who forgives again and again",
+   "effectEn": "Encourages us to return after every slip",
+   "reflectionEn": "Renew your repentance each time you stumble",
+   "callEn": "Ya Ghaffar"
   },
   {
    "id": 16,
@@ -344,7 +491,12 @@
    "call": "يا قهار",
    "meaning": "الذي خضع له كل شيء",
    "reflection": "يطمئن المظلوم أن فوق كل ظالم قاهراً",
-   "effect": "يطمئن المظلوم، ويردع النفس عن الظلم"
+   "effect": "يطمئن المظلوم، ويردع النفس عن الظلم",
+   "nameEn": "Al-Qahhar",
+   "meaningEn": "The One to whom everything submits",
+   "effectEn": "Reassures the wronged and holds us back from wronging others",
+   "reflectionEn": "Remember that no oppressor is above Him",
+   "callEn": "Ya Qahhar"
   },
   {
    "id": 17,
@@ -352,7 +504,12 @@
    "call": "يا وهاب",
    "meaning": "كثير العطاء بلا مقابل",
    "reflection": "يُسأل به ما لا يُنال بالأسباب وحدها",
-   "effect": "يعلّق الرجاء بعطاء الله لا بالأسباب وحدها"
+   "effect": "يعلّق الرجاء بعطاء الله لا بالأسباب وحدها",
+   "nameEn": "Al-Wahhab",
+   "meaningEn": "The Giver, who gives freely and without return",
+   "effectEn": "Ties our hope to His giving, not only to our efforts",
+   "reflectionEn": "Ask Him for what effort alone cannot reach",
+   "callEn": "Ya Wahhab"
   },
   {
    "id": 18,
@@ -360,7 +517,12 @@
    "call": "يا رزاق",
    "meaning": "المتكفّل برزق كل مخلوق",
    "reflection": "يريح القلب من همّ الرزق مع السعي",
-   "effect": "يخفف همّ الرزق، ويبعث على السعي بطمأنينة"
+   "effect": "يخفف همّ الرزق، ويبعث على السعي بطمأنينة",
+   "nameEn": "Ar-Razzaq",
+   "meaningEn": "The Provider for every creature",
+   "effectEn": "Lightens worry about provision and lets us work calmly",
+   "reflectionEn": "Work, and leave the outcome to Him",
+   "callEn": "Ya Razzaq"
   },
   {
    "id": 19,
@@ -368,7 +530,12 @@
    "call": "يا فتاح",
    "meaning": "الذي يفتح أبواب الرحمة والرزق ويحكم بالحق",
    "reflection": "يُدعى به عند الأبواب المغلقة",
-   "effect": "يجدّد الأمل حين تبدو الأبواب مغلقة"
+   "effect": "يجدّد الأمل حين تبدو الأبواب مغلقة",
+   "nameEn": "Al-Fattah",
+   "meaningEn": "The Opener of the doors of mercy, who judges with truth",
+   "effectEn": "Renews hope when every door looks shut",
+   "reflectionEn": "Call on Him before a closed door",
+   "callEn": "Ya Fattah"
   },
   {
    "id": 20,
@@ -376,7 +543,12 @@
    "call": "يا عليم",
    "meaning": "الذي أحاط علمه بكل شيء، ظاهره وخفيّه",
    "reflection": "يُسأل به العلم، ويُستحيا من نظره",
-   "effect": "يريح القلب بأن الله يعلم ما لا نقدر على شرحه"
+   "effect": "يريح القلب بأن الله يعلم ما لا نقدر على شرحه",
+   "nameEn": "Al-Alim",
+   "meaningEn": "The All-Knowing, of what is open and what is hidden",
+   "effectEn": "Comforts us that Allah knows what we cannot explain",
+   "reflectionEn": "Ask Him for knowledge",
+   "callEn": "Ya Alim"
   },
   {
    "id": 21,
@@ -384,7 +556,12 @@
    "call": "يا قابض يا باسط",
    "meaning": "الذي يمسك الرزق وغيره بحكمته",
    "reflection": "يُذكر مع الباسط، والمنع منه لحكمة",
-   "effect": "يعين على الصبر وقت الضيق"
+   "effect": "يعين على الصبر وقت الضيق",
+   "nameEn": "Al-Qabid",
+   "meaningEn": "The One who withholds, in wisdom",
+   "effectEn": "Helps us stay patient in hard times",
+   "reflectionEn": "Remember that holding back has its wisdom",
+   "callEn": "Ya Qabid Ya Basit"
   },
   {
    "id": 22,
@@ -392,7 +569,12 @@
    "call": "يا قابض يا باسط",
    "meaning": "الذي يوسّع الرزق والرحمة لمن يشاء",
    "reflection": "يُسأل به السعة في الرزق والصدر",
-   "effect": "يذكّر أن بعد الضيق سعة"
+   "effect": "يذكّر أن بعد الضيق سعة",
+   "nameEn": "Al-Basit",
+   "meaningEn": "The One who gives plentifully to whom He wills",
+   "effectEn": "Reminds us that ease follows hardship",
+   "reflectionEn": "Ask Him to widen your provision and your heart",
+   "callEn": "Ya Qabid Ya Basit"
   },
   {
    "id": 23,
@@ -400,7 +582,12 @@
    "call": "يا خافض يا رافع",
    "meaning": "الذي يضع من يشاء بعدله",
    "reflection": "يُذكر مع الرافع، ويحذّر من التعالي",
-   "effect": "يحذّر النفس من التعالي على الناس"
+   "effect": "يحذّر النفس من التعالي على الناس",
+   "nameEn": "Al-Khafid",
+   "meaningEn": "The One who lowers whom He wills, in justice",
+   "effectEn": "Warns us against looking down on people",
+   "reflectionEn": "Leave arrogance behind",
+   "callEn": "Ya Khafid Ya Rafi'"
   },
   {
    "id": 24,
@@ -408,7 +595,12 @@
    "call": "يا خافض يا رافع",
    "meaning": "الذي يرفع من يشاء بفضله",
    "reflection": "تُطلب به الرفعة بالإيمان والعلم",
-   "effect": "يوجّه الطموح إلى ما يرفع عند الله"
+   "effect": "يوجّه الطموح إلى ما يرفع عند الله",
+   "nameEn": "Ar-Rafi'",
+   "meaningEn": "The One who raises whom He wills, by His grace",
+   "effectEn": "Points our ambition to what raises us with Allah",
+   "reflectionEn": "Seek to rise through faith and learning",
+   "callEn": "Ya Khafid Ya Rafi'"
   },
   {
    "id": 25,
@@ -416,7 +608,12 @@
    "call": "يا معز يا مذل",
    "meaning": "الذي يهب العزة لمن يشاء",
    "reflection": "تُطلب العزة بطاعته",
-   "effect": "يعلّم أن الكرامة في الطاعة لا في رأي الناس"
+   "effect": "يعلّم أن الكرامة في الطاعة لا في رأي الناس",
+   "nameEn": "Al-Mu'izz",
+   "meaningEn": "The One who gives honour to whom He wills",
+   "effectEn": "Teaches that dignity lies in obeying Him, not in people's opinion",
+   "reflectionEn": "Seek honour in obeying Him",
+   "callEn": "Ya Mu'izz Ya Mudhill"
   },
   {
    "id": 26,
@@ -424,7 +621,12 @@
    "call": "يا معز يا مذل",
    "meaning": "الذي يذل من يشاء بعدله",
    "reflection": "يُذكر مع المعز، ويُستعاذ به من الهوان",
-   "effect": "يدفع إلى الاحتماء بالله من الهوان"
+   "effect": "يدفع إلى الاحتماء بالله من الهوان",
+   "nameEn": "Al-Mudhill",
+   "meaningEn": "The One who humbles whom He wills, in justice",
+   "effectEn": "Moves us to shelter with Allah from disgrace",
+   "reflectionEn": "Seek His protection from humiliation",
+   "callEn": "Ya Mu'izz Ya Mudhill"
   },
   {
    "id": 27,
@@ -432,7 +634,12 @@
    "call": "يا سميع",
    "meaning": "الذي يسمع كل صوت وكل نجوى",
    "reflection": "يطمئن الداعي أن همسه مسموع",
-   "effect": "يشجّع على الدعاء ولو همساً"
+   "effect": "يشجّع على الدعاء ولو همساً",
+   "nameEn": "As-Sami'",
+   "meaningEn": "The One who hears every voice and whisper",
+   "effectEn": "Encourages us to pray, even in a whisper",
+   "reflectionEn": "Talk to Him; you are heard",
+   "callEn": "Ya Sami'"
   },
   {
    "id": 28,
@@ -440,7 +647,12 @@
    "call": "يا بصير",
    "meaning": "الذي يرى كل شيء، دقيقه وجليله",
    "reflection": "يورث الإحسان في الخلوة",
-   "effect": "يعين على الصدق حين لا يرانا أحد"
+   "effect": "يعين على الصدق حين لا يرانا أحد",
+   "nameEn": "Al-Basir",
+   "meaningEn": "The One who sees everything, small and great",
+   "effectEn": "Helps us be sincere when no one is watching",
+   "reflectionEn": "Do good even when you are alone",
+   "callEn": "Ya Basir"
   },
   {
    "id": 29,
@@ -448,7 +660,12 @@
    "call": "يا حكم",
    "meaning": "الذي إليه الحكم، ولا رادّ لقضائه",
    "reflection": "يُرضى بحكمه، ويُعدل بين الناس",
-   "effect": "يهدّئ الجدال في القلب، ويسلّم الأمر لله"
+   "effect": "يهدّئ الجدال في القلب، ويسلّم الأمر لله",
+   "nameEn": "Al-Hakam",
+   "meaningEn": "The Judge, whose decision none can overturn",
+   "effectEn": "Quiets the argument inside and hands the matter to Allah",
+   "reflectionEn": "Accept His judgement, and be fair between people",
+   "callEn": "Ya Hakam"
   },
   {
    "id": 30,
@@ -456,7 +673,12 @@
    "call": "يا عدل",
    "meaning": "الذي لا يظلم أحداً، وكل فعله عدل",
    "reflection": "يدعو إلى الإنصاف ولو على النفس",
-   "effect": "يدعو إلى مراجعة النفس قبل محاسبة غيرها"
+   "effect": "يدعو إلى مراجعة النفس قبل محاسبة غيرها",
+   "nameEn": "Al-Adl",
+   "meaningEn": "The Just, who wrongs no one",
+   "effectEn": "Invites us to question ourselves before others",
+   "reflectionEn": "Be fair, even against yourself",
+   "callEn": "Ya Adl"
   },
   {
    "id": 31,
@@ -464,7 +686,12 @@
    "call": "يا لطيف",
    "meaning": "العالم بدقائق الأمور، الموصل الخير برفق وخفاء",
    "reflection": "يُدعى به في الشدائد وتيسير الأمور",
-   "effect": "يهوّن الشدة، ويلفت النظر إلى ألطاف خفية حولنا"
+   "effect": "يهوّن الشدة، ويلفت النظر إلى ألطاف خفية حولنا",
+   "nameEn": "Al-Latif",
+   "meaningEn": "The Subtle and Gentle, who brings good in hidden ways",
+   "effectEn": "Makes hardship lighter and shows us hidden kindness around us",
+   "reflectionEn": "Call on Him in difficulty",
+   "callEn": "Ya Latif"
   },
   {
    "id": 32,
@@ -472,7 +699,12 @@
    "call": "يا خبير",
    "meaning": "العالم ببواطن الأمور وحقائقها",
    "reflection": "يدعو إلى إصلاح النية قبل العمل",
-   "effect": "يصحح النية قبل البدء بالعمل"
+   "effect": "يصحح النية قبل البدء بالعمل",
+   "nameEn": "Al-Khabir",
+   "meaningEn": "The One aware of the inner truth of all things",
+   "effectEn": "Sets our intention right before we begin",
+   "reflectionEn": "Check your intention first",
+   "callEn": "Ya Khabir"
   },
   {
    "id": 33,
@@ -480,7 +712,12 @@
    "call": "يا حليم",
    "meaning": "الذي لا يعجّل بالعقوبة مع قدرته",
    "reflection": "يعلّم التأنّي والصفح عند الغضب",
-   "effect": "يبطّئ الغضب، ويعطي فرصة للصفح"
+   "effect": "يبطّئ الغضب، ويعطي فرصة للصفح",
+   "nameEn": "Al-Halim",
+   "meaningEn": "The Forbearing, who does not hasten to punish",
+   "effectEn": "Slows our anger and leaves room for pardon",
+   "reflectionEn": "Pause before you react",
+   "callEn": "Ya Halim"
   },
   {
    "id": 34,
@@ -488,7 +725,12 @@
    "call": "يا عظيم",
    "meaning": "الذي له كمال العظمة في كل شيء",
    "reflection": "يصغر به كل همّ وكل كبير",
-   "effect": "يضع الهموم في حجمها الحقيقي"
+   "effect": "يضع الهموم في حجمها الحقيقي",
+   "nameEn": "Al-Azim",
+   "meaningEn": "The Magnificent, great beyond all things",
+   "effectEn": "Puts our worries back in their true size",
+   "reflectionEn": "Let His greatness outweigh your fears",
+   "callEn": "Ya Azim"
   },
   {
    "id": 35,
@@ -496,7 +738,12 @@
    "call": "يا غفور",
    "meaning": "الذي يستر الذنوب ويتجاوز عنها",
    "reflection": "يفتح باب التوبة لكل عائد",
-   "effect": "يخفف ثقل الندم، ويحوّله إلى توبة"
+   "effect": "يخفف ثقل الندم، ويحوّله إلى توبة",
+   "nameEn": "Al-Ghafur",
+   "meaningEn": "The One who covers sins and pardons them",
+   "effectEn": "Lightens regret and turns it into repentance",
+   "reflectionEn": "The door is open whenever you return",
+   "callEn": "Ya Ghafur"
   },
   {
    "id": 36,
@@ -504,7 +751,12 @@
    "call": "يا شكور",
    "meaning": "الذي يقبل القليل ويجزي عليه الكثير",
    "reflection": "لا يُستصغر معه عمل صالح",
-   "effect": "يشجّع على العمل الصالح ولو كان قليلاً"
+   "effect": "يشجّع على العمل الصالح ولو كان قليلاً",
+   "nameEn": "Ash-Shakur",
+   "meaningEn": "The One who rewards small deeds greatly",
+   "effectEn": "Encourages good deeds, however small",
+   "reflectionEn": "Never belittle a kind act",
+   "callEn": "Ya Shakur"
   },
   {
    "id": 37,
@@ -512,7 +764,12 @@
    "call": "يا علي",
    "meaning": "الرفيع فوق خلقه قدراً وقهراً",
    "reflection": "يرفع الهمة إلى ما عنده",
-   "effect": "يرفع القلب عن صغائر الأمور"
+   "effect": "يرفع القلب عن صغائر الأمور",
+   "nameEn": "Al-Ali",
+   "meaningEn": "The Most High, above all creation",
+   "effectEn": "Lifts the heart above petty things",
+   "reflectionEn": "Aim for what is with Him",
+   "callEn": "Ya Ali"
   },
   {
    "id": 38,
@@ -520,7 +777,12 @@
    "call": "يا كبير",
    "meaning": "الذي كل شيء دونه",
    "reflection": "يذكّر أن الله أكبر من كل ما يشغل",
-   "effect": "يصغر أمامه ما نخافه"
+   "effect": "يصغر أمامه ما نخافه",
+   "nameEn": "Al-Kabir",
+   "meaningEn": "The Great; everything is less than Him",
+   "effectEn": "Makes what we fear grow small",
+   "reflectionEn": "Remember that Allah is greater than what worries you",
+   "callEn": "Ya Kabir"
   },
   {
    "id": 39,
@@ -528,7 +790,12 @@
    "call": "يا حفيظ",
    "meaning": "الذي يحفظ خلقه وأعمالهم",
    "reflection": "يُستودع به الأهل والمال والولد",
-   "effect": "يطمئن القلب على من نحب"
+   "effect": "يطمئن القلب على من نحب",
+   "nameEn": "Al-Hafiz",
+   "meaningEn": "The Preserver of His creation and their deeds",
+   "effectEn": "Settles the heart about those we love",
+   "reflectionEn": "Entrust your family and belongings to Him",
+   "callEn": "Ya Hafiz"
   },
   {
    "id": 40,
@@ -536,7 +803,12 @@
    "call": "يا مقيت",
    "meaning": "المقتدر الذي يعطي كل مخلوق قوته",
    "reflection": "يُسأل به قوت البدن والروح",
-   "effect": "يذكّر أن حاجة كل يوم مكفولة"
+   "effect": "يذكّر أن حاجة كل يوم مكفولة",
+   "nameEn": "Al-Muqit",
+   "meaningEn": "The Sustainer, who gives each creature its nourishment",
+   "effectEn": "Reminds us that each day's need is cared for",
+   "reflectionEn": "Ask Him to feed both body and soul",
+   "callEn": "Ya Muqit"
   },
   {
    "id": 41,
@@ -544,7 +816,12 @@
    "call": "يا حسيب",
    "meaning": "الكافي عباده، والمحاسب لهم",
    "reflection": "يُقال به: حسبي الله ونعم الوكيل",
-   "effect": "يكفي القلب عن انتظار إنصاف الناس"
+   "effect": "يكفي القلب عن انتظار إنصاف الناس",
+   "nameEn": "Al-Hasib",
+   "meaningEn": "The One who suffices, and who takes account",
+   "effectEn": "Frees us from waiting for people to be fair",
+   "reflectionEn": "Say: Allah is enough for me",
+   "callEn": "Ya Hasib"
   },
   {
    "id": 42,
@@ -552,7 +829,12 @@
    "call": "يا جليل",
    "meaning": "الموصوف بصفات العظمة والكمال",
    "reflection": "يورث الهيبة والخشوع",
-   "effect": "يزيد الخشوع وحضور القلب"
+   "effect": "يزيد الخشوع وحضور القلب",
+   "nameEn": "Al-Jalil",
+   "meaningEn": "The Majestic, of perfect greatness",
+   "effectEn": "Deepens humility and presence of heart",
+   "reflectionEn": "Stand before Him with reverence",
+   "callEn": "Ya Jalil"
   },
   {
    "id": 43,
@@ -560,7 +842,12 @@
    "call": "يا كريم",
    "meaning": "كثير الخير، يعطي بلا سؤال ويعفو مع القدرة",
    "reflection": "يُحسن به الظن، ويُقتدى بكرمه مع الناس",
-   "effect": "يحسّن الظن بالله، ويدعو إلى السخاء"
+   "effect": "يحسّن الظن بالله، ويدعو إلى السخاء",
+   "nameEn": "Al-Karim",
+   "meaningEn": "The Generous, who gives unasked and pardons",
+   "effectEn": "Improves how we think of Allah and invites us to give",
+   "reflectionEn": "Be generous as He is generous to you",
+   "callEn": "Ya Karim"
   },
   {
    "id": 44,
@@ -568,7 +855,12 @@
    "call": "يا رقيب",
    "meaning": "الذي لا يغيب عنه شيء",
    "reflection": "يحفظ الجوارح عن الخطأ",
-   "effect": "يعين على حفظ اللسان والنظر"
+   "effect": "يعين على حفظ اللسان والنظر",
+   "nameEn": "Ar-Raqib",
+   "meaningEn": "The Watchful, from whom nothing is absent",
+   "effectEn": "Helps us guard our tongue and eyes",
+   "reflectionEn": "Remember that He is watching over you",
+   "callEn": "Ya Raqib"
   },
   {
    "id": 45,
@@ -576,7 +868,12 @@
    "call": "يا مجيب",
    "meaning": "الذي يجيب دعاء من دعاه",
    "reflection": "يُلحّ به في الدعاء بيقين",
-   "effect": "يقوّي اليقين بأن الدعاء مسموع"
+   "effect": "يقوّي اليقين بأن الدعاء مسموع",
+   "nameEn": "Al-Mujib",
+   "meaningEn": "The One who answers those who call Him",
+   "effectEn": "Strengthens our certainty that prayer is heard",
+   "reflectionEn": "Keep asking, with certainty",
+   "callEn": "Ya Mujib"
   },
   {
    "id": 46,
@@ -584,7 +881,12 @@
    "call": "يا واسع",
    "meaning": "الذي وسع رزقه ورحمته وعلمه كل شيء",
    "reflection": "يُسأل به التوسعة عند الضيق",
-   "effect": "يشرح الصدر حين يضيق"
+   "effect": "يشرح الصدر حين يضيق",
+   "nameEn": "Al-Wasi'",
+   "meaningEn": "The Vast in provision, mercy and knowledge",
+   "effectEn": "Opens the chest when it feels tight",
+   "reflectionEn": "Ask Him for room in every difficulty",
+   "callEn": "Ya Wasi'"
   },
   {
    "id": 47,
@@ -592,7 +894,12 @@
    "call": "يا حكيم",
    "meaning": "الذي يضع كل شيء في موضعه",
    "reflection": "يورث التسليم لما لم تُعرف حكمته",
-   "effect": "يعين على الرضا بما لم نفهم سببه"
+   "effect": "يعين على الرضا بما لم نفهم سببه",
+   "nameEn": "Al-Hakim",
+   "meaningEn": "The Wise, who puts everything in its place",
+   "effectEn": "Helps us accept what we do not yet understand",
+   "reflectionEn": "Trust the wisdom you cannot see",
+   "callEn": "Ya Hakim"
   },
   {
    "id": 48,
@@ -600,7 +907,12 @@
    "call": "يا ودود",
    "meaning": "المحب لعباده الصالحين، المحبوب منهم",
    "reflection": "تُطلب به المودة والألفة",
-   "effect": "يملأ القلب محبة، ويليّن الكلام مع الأهل"
+   "effect": "يملأ القلب محبة، ويليّن الكلام مع الأهل",
+   "nameEn": "Al-Wadud",
+   "meaningEn": "The Loving, who loves the righteous and is loved",
+   "effectEn": "Fills the heart with love and softens our words at home",
+   "reflectionEn": "Ask Him for affection between hearts",
+   "callEn": "Ya Wadud"
   },
   {
    "id": 49,
@@ -608,7 +920,12 @@
    "call": "يا مجيد",
    "meaning": "واسع الكرم، عظيم الشرف",
    "reflection": "يُثنى به على الله في الصلاة",
-   "effect": "يملأ القلب تعظيماً وثناءً"
+   "effect": "يملأ القلب تعظيماً وثناءً",
+   "nameEn": "Al-Majid",
+   "meaningEn": "The Glorious, vast in generosity",
+   "effectEn": "Fills the heart with praise",
+   "reflectionEn": "Praise Him in your prayer",
+   "callEn": "Ya Majid"
   },
   {
    "id": 50,
@@ -616,7 +933,12 @@
    "call": "يا باعث",
    "meaning": "الذي يبعث الخلق بعد الموت",
    "reflection": "يذكّر بالاستعداد ليوم اللقاء",
-   "effect": "يوقظ الهمة، ويذكّر بأن لكل عمل لقاء"
+   "effect": "يوقظ الهمة، ويذكّر بأن لكل عمل لقاء",
+   "nameEn": "Al-Ba'ith",
+   "meaningEn": "The One who raises the dead to life",
+   "effectEn": "Wakes our resolve, for every deed has its meeting",
+   "reflectionEn": "Prepare for the day you meet Him",
+   "callEn": "Ya Ba'ith"
   },
   {
    "id": 51,
@@ -624,7 +946,12 @@
    "call": "يا شهيد",
    "meaning": "المطّلع على كل شيء، لا يغيب عنه أمر",
    "reflection": "يواسي من لم يشهد له أحد",
-   "effect": "يواسي بأن الله شاهد على ما خفي عن الناس"
+   "effect": "يواسي بأن الله شاهد على ما خفي عن الناس",
+   "nameEn": "Ash-Shahid",
+   "meaningEn": "The Witness, from whom nothing is hidden",
+   "effectEn": "Comforts us that Allah saw what people missed",
+   "reflectionEn": "Be at ease; He knows your side",
+   "callEn": "Ya Shahid"
   },
   {
    "id": 52,
@@ -632,7 +959,12 @@
    "call": "يا حق",
    "meaning": "الثابت الموجود الذي لا شك فيه",
    "reflection": "يدعو إلى قول الحق والثبات عليه",
-   "effect": "يثبّت على الصدق ولو كان صعباً"
+   "effect": "يثبّت على الصدق ولو كان صعباً",
+   "nameEn": "Al-Haqq",
+   "meaningEn": "The Truth, who is certain and real",
+   "effectEn": "Keeps us honest when honesty is hard",
+   "reflectionEn": "Speak the truth and hold to it",
+   "callEn": "Ya Haqq"
   },
   {
    "id": 53,
@@ -640,7 +972,12 @@
    "call": "يا وكيل",
    "meaning": "الذي تُفوّض إليه الأمور فيكفيها",
    "reflection": "يُتوكل عليه بعد الأخذ بالأسباب",
-   "effect": "ينزل عن الكتف ما لا نملك تغييره"
+   "effect": "ينزل عن الكتف ما لا نملك تغييره",
+   "nameEn": "Al-Wakil",
+   "meaningEn": "The Trustee, who takes care of what is left to Him",
+   "effectEn": "Takes off our shoulders what we cannot change",
+   "reflectionEn": "Do your part, then rely on Him",
+   "callEn": "Ya Wakil"
   },
   {
    "id": 54,
@@ -648,7 +985,12 @@
    "call": "يا قوي",
    "meaning": "التام القدرة الذي لا يعجزه شيء",
    "reflection": "يُستمد منه العون عند الضعف",
-   "effect": "يمدّ بالعزم وقت الضعف"
+   "effect": "يمدّ بالعزم وقت الضعف",
+   "nameEn": "Al-Qawi",
+   "meaningEn": "The Strong, whom nothing can defeat",
+   "effectEn": "Gives us resolve in weakness",
+   "reflectionEn": "Draw strength from Him",
+   "callEn": "Ya Qawi"
   },
   {
    "id": 55,
@@ -656,7 +998,12 @@
    "call": "يا متين",
    "meaning": "الشديد القوة، لا تلحقه مشقة",
    "reflection": "يورث الثبات عند الشدائد",
-   "effect": "يعين على الثبات حين تطول الشدة"
+   "effect": "يعين على الثبات حين تطول الشدة",
+   "nameEn": "Al-Matin",
+   "meaningEn": "The Firm, whose strength never tires",
+   "effectEn": "Helps us stay steady when hardship lasts",
+   "reflectionEn": "Stay firm in difficult times",
+   "callEn": "Ya Matin"
   },
   {
    "id": 56,
@@ -664,7 +1011,12 @@
    "call": "يا ولي",
    "meaning": "الناصر المتولي أمور عباده المؤمنين",
    "reflection": "يؤنس من لا ناصر له",
-   "effect": "يؤنس الوحدة، ويذكّر أن الله ناصر المؤمنين"
+   "effect": "يؤنس الوحدة، ويذكّر أن الله ناصر المؤمنين",
+   "nameEn": "Al-Wali",
+   "meaningEn": "The Protecting Friend of the believers",
+   "effectEn": "Eases loneliness, for Allah stands by the believers",
+   "reflectionEn": "You are never without a helper",
+   "callEn": "Ya Wali"
   },
   {
    "id": 57,
@@ -672,7 +1024,12 @@
    "call": "يا حميد",
    "meaning": "المستحق للحمد في كل حال",
    "reflection": "يدعو إلى الحمد في السراء والضراء",
-   "effect": "يدرّب العين على رؤية النعم"
+   "effect": "يدرّب العين على رؤية النعم",
+   "nameEn": "Al-Hamid",
+   "meaningEn": "The Praiseworthy in every state",
+   "effectEn": "Trains our eyes to see blessings",
+   "reflectionEn": "Praise Him in ease and in hardship",
+   "callEn": "Ya Hamid"
   },
   {
    "id": 58,
@@ -680,7 +1037,12 @@
    "call": "يا محصي",
    "meaning": "الذي أحصى كل شيء عدداً",
    "reflection": "كل تسبيحة محفوظة عنده",
-   "effect": "يذكّر أن أصغر عمل محفوظ"
+   "effect": "يذكّر أن أصغر عمل محفوظ",
+   "nameEn": "Al-Muhsi",
+   "meaningEn": "The One who has counted all things",
+   "effectEn": "Reminds us that the smallest deed is kept",
+   "reflectionEn": "Every word of remembrance is recorded with Him",
+   "callEn": "Ya Muhsi"
   },
   {
    "id": 59,
@@ -688,7 +1050,12 @@
    "call": "يا مبدئ يا معيد",
    "meaning": "الذي بدأ الخلق من غير مثال سابق",
    "reflection": "يُسأل به البدايات المباركة",
-   "effect": "يشجّع على بداية جديدة"
+   "effect": "يشجّع على بداية جديدة",
+   "nameEn": "Al-Mubdi'",
+   "meaningEn": "The Originator, who began creation",
+   "effectEn": "Encourages a fresh start",
+   "reflectionEn": "Ask Him to bless your beginnings",
+   "callEn": "Ya Mubdi' Ya Mu'id"
   },
   {
    "id": 60,
@@ -696,7 +1063,12 @@
    "call": "يا مبدئ يا معيد",
    "meaning": "الذي يعيد الخلق بعد الفناء",
    "reflection": "يُرجى به رجوع ما فُقد من الخير",
-   "effect": "يبعث الأمل في عودة الخير"
+   "effect": "يبعث الأمل في عودة الخير",
+   "nameEn": "Al-Mu'id",
+   "meaningEn": "The Restorer, who brings creation back",
+   "effectEn": "Revives hope that good will return",
+   "reflectionEn": "Hope for the return of the good you lost",
+   "callEn": "Ya Mubdi' Ya Mu'id"
   },
   {
    "id": 61,
@@ -704,7 +1076,12 @@
    "call": "يا محيي يا مميت",
    "meaning": "الذي يهب الحياة للأجساد والقلوب",
    "reflection": "يُسأل به حياة القلب بالإيمان",
-   "effect": "يوقظ القلب بعد غفلته"
+   "effect": "يوقظ القلب بعد غفلته",
+   "nameEn": "Al-Muhyi",
+   "meaningEn": "The Giver of life to bodies and hearts",
+   "effectEn": "Wakes the heart after heedlessness",
+   "reflectionEn": "Ask Him to keep your heart alive",
+   "callEn": "Ya Muhyi Ya Mumit"
   },
   {
    "id": 62,
@@ -712,7 +1089,12 @@
    "call": "يا محيي يا مميت",
    "meaning": "الذي كتب الموت على كل حي",
    "reflection": "يذكّر بحسن الاستعداد",
-   "effect": "يرتب الأولويات، ويذكّر بما يبقى"
+   "effect": "يرتب الأولويات، ويذكّر بما يبقى",
+   "nameEn": "Al-Mumit",
+   "meaningEn": "The One who decreed death for all the living",
+   "effectEn": "Puts our priorities in order",
+   "reflectionEn": "Live ready for what lasts",
+   "callEn": "Ya Muhyi Ya Mumit"
   },
   {
    "id": 63,
@@ -720,7 +1102,12 @@
    "call": "يا حي يا قيوم",
    "meaning": "الدائم الحياة الذي لا يموت",
    "reflection": "يُستغاث به مع القيوم",
-   "effect": "يجدّد الحياة في القلب المتعب"
+   "effect": "يجدّد الحياة في القلب المتعب",
+   "nameEn": "Al-Hayy",
+   "meaningEn": "The Ever-Living, who never dies",
+   "effectEn": "Brings life back to a tired heart",
+   "reflectionEn": "Call on Him: O Ever-Living, O Sustainer",
+   "callEn": "Ya Hayy Ya Qayyum"
   },
   {
    "id": 64,
@@ -728,7 +1115,12 @@
    "call": "يا حي يا قيوم",
    "meaning": "القائم بنفسه، القائم بأمر خلقه كلهم",
    "reflection": "يُدعى به: يا حي يا قيوم برحمتك أستغيث",
-   "effect": "يريح من حمل كل شيء وحدنا"
+   "effect": "يريح من حمل كل شيء وحدنا",
+   "nameEn": "Al-Qayyum",
+   "meaningEn": "The Self-Sustaining, by whom all things stand",
+   "effectEn": "Relieves us from carrying everything alone",
+   "reflectionEn": "Lean on the One who holds everything up",
+   "callEn": "Ya Hayy Ya Qayyum"
   },
   {
    "id": 65,
@@ -736,7 +1128,12 @@
    "call": "يا واجد",
    "meaning": "الغني الذي لا يفتقر إلى شيء",
    "reflection": "يغني القلب عن الحاجة إلى الخلق",
-   "effect": "يخفف التعلق بما عند الناس"
+   "effect": "يخفف التعلق بما عند الناس",
+   "nameEn": "Al-Wajid",
+   "meaningEn": "The One who has all and lacks nothing",
+   "effectEn": "Loosens our attachment to what people have",
+   "reflectionEn": "Let Him be your sufficiency",
+   "callEn": "Ya Wajid"
   },
   {
    "id": 66,
@@ -744,7 +1141,12 @@
    "call": "يا ماجد",
    "meaning": "الكثير الشرف والعطاء",
    "reflection": "يُرجى به واسع الفضل",
-   "effect": "يوسّع الرجاء في فضل الله"
+   "effect": "يوسّع الرجاء في فضل الله",
+   "nameEn": "Al-Maajid",
+   "meaningEn": "The Noble, abundant in giving",
+   "effectEn": "Widens our hope in His favour",
+   "reflectionEn": "Hope for His great bounty",
+   "callEn": "Ya Maajid"
   },
   {
    "id": 67,
@@ -752,7 +1154,12 @@
    "call": "يا واحد",
    "meaning": "المتفرد الذي لا شريك له",
    "reflection": "يُخلَص له القصد والعمل",
-   "effect": "يجمع القصد، ويخفف التشتت بين رضا الناس"
+   "effect": "يجمع القصد، ويخفف التشتت بين رضا الناس",
+   "nameEn": "Al-Wahid",
+   "meaningEn": "The One, without partner",
+   "effectEn": "Gathers our purpose and frees us from pleasing everyone",
+   "reflectionEn": "Do it for Him alone",
+   "callEn": "Ya Wahid"
   },
   {
    "id": 68,
@@ -760,7 +1167,12 @@
    "call": "يا صمد",
    "meaning": "السيد الذي يُقصد في كل حاجة",
    "reflection": "يُقصد وحده عند كل حاجة",
-   "effect": "يوجّه الحاجة إلى من يقضيها"
+   "effect": "يوجّه الحاجة إلى من يقضيها",
+   "nameEn": "As-Samad",
+   "meaningEn": "The Master, to whom all turn in need",
+   "effectEn": "Brings our need to the One who can meet it",
+   "reflectionEn": "Turn to Him first",
+   "callEn": "Ya Samad"
   },
   {
    "id": 69,
@@ -768,7 +1180,12 @@
    "call": "يا قادر",
    "meaning": "الذي يقدر على كل شيء",
    "reflection": "يُدعى به عند ما يبدو مستحيلاً",
-   "effect": "يعيد الأمل فيما بدا مستحيلاً"
+   "effect": "يعيد الأمل فيما بدا مستحيلاً",
+   "nameEn": "Al-Qadir",
+   "meaningEn": "The Able, who has power over all things",
+   "effectEn": "Restores hope in what looked impossible",
+   "reflectionEn": "Ask, even for what seems impossible",
+   "callEn": "Ya Qadir"
   },
   {
    "id": 70,
@@ -776,7 +1193,12 @@
    "call": "يا مقتدر",
    "meaning": "البالغ القدرة، لا يمتنع عليه شيء",
    "reflection": "يورث اليقين بأن الأمر بيده",
-   "effect": "يطمئن بأن لا أمر يعجز الله"
+   "effect": "يطمئن بأن لا أمر يعجز الله",
+   "nameEn": "Al-Muqtadir",
+   "meaningEn": "The All-Powerful, whom nothing resists",
+   "effectEn": "Reassures us that nothing is beyond Allah",
+   "reflectionEn": "Be certain that all is in His hands",
+   "callEn": "Ya Muqtadir"
   },
   {
    "id": 71,
@@ -784,7 +1206,12 @@
    "call": "يا مقدم يا مؤخر",
    "meaning": "الذي يقدّم من يشاء وما يشاء بحكمته",
    "reflection": "يُسأل به السبق إلى الخير",
-   "effect": "يشجّع على المبادرة إلى الخير"
+   "effect": "يشجّع على المبادرة إلى الخير",
+   "nameEn": "Al-Muqaddim",
+   "meaningEn": "The One who brings forward, in wisdom",
+   "effectEn": "Encourages us to be early to good",
+   "reflectionEn": "Hurry towards what is good",
+   "callEn": "Ya Muqaddim Ya Mu'akhkhir"
   },
   {
    "id": 72,
@@ -792,7 +1219,12 @@
    "call": "يا مقدم يا مؤخر",
    "meaning": "الذي يؤخر من يشاء وما يشاء بحكمته",
    "reflection": "يُرضى معه بتأخر الأمنيات",
-   "effect": "يهدّئ الاستعجال، ويعين على الانتظار"
+   "effect": "يهدّئ الاستعجال، ويعين على الانتظار",
+   "nameEn": "Al-Mu'akhkhir",
+   "meaningEn": "The One who delays, in wisdom",
+   "effectEn": "Calms our haste and helps us wait",
+   "reflectionEn": "Be content when a wish is delayed",
+   "callEn": "Ya Muqaddim Ya Mu'akhkhir"
   },
   {
    "id": 73,
@@ -800,7 +1232,12 @@
    "call": "يا أول يا آخر",
    "meaning": "الذي ليس قبله شيء",
    "reflection": "يذكّر أن كل نعمة بدأت منه",
-   "effect": "يبدأ به اليوم بشكر صاحب النعمة"
+   "effect": "يبدأ به اليوم بشكر صاحب النعمة",
+   "nameEn": "Al-Awwal",
+   "meaningEn": "The First; nothing was before Him",
+   "effectEn": "Begins the day with thanks to the source of every blessing",
+   "reflectionEn": "Every blessing started with Him",
+   "callEn": "Ya Awwal Ya Akhir"
   },
   {
    "id": 74,
@@ -808,7 +1245,12 @@
    "call": "يا أول يا آخر",
    "meaning": "الذي ليس بعده شيء",
    "reflection": "يعلّق القلب بالباقي لا بالفاني",
-   "effect": "يذكّر بأن المرجع إليه، فيهون الفراق"
+   "effect": "يذكّر بأن المرجع إليه، فيهون الفراق",
+   "nameEn": "Al-Akhir",
+   "meaningEn": "The Last; nothing is after Him",
+   "effectEn": "Reminds us that all returns to Him, so parting is lighter",
+   "reflectionEn": "Attach your heart to what lasts",
+   "callEn": "Ya Awwal Ya Akhir"
   },
   {
    "id": 75,
@@ -816,7 +1258,12 @@
    "call": "يا ظاهر يا باطن",
    "meaning": "الذي ليس فوقه شيء، الظاهر بآياته",
    "reflection": "يُرى أثره في كل ما خلق",
-   "effect": "ينبّه إلى آيات الله في تفاصيل اليوم"
+   "effect": "ينبّه إلى آيات الله في تفاصيل اليوم",
+   "nameEn": "Az-Zahir",
+   "meaningEn": "The Manifest through His signs; nothing is above Him",
+   "effectEn": "Points us to His signs in the details of the day",
+   "reflectionEn": "Look for His signs around you",
+   "callEn": "Ya Zahir Ya Batin"
   },
   {
    "id": 76,
@@ -824,7 +1271,12 @@
    "call": "يا ظاهر يا باطن",
    "meaning": "الذي ليس دونه شيء، العالم بالخفايا",
    "reflection": "يدعو إلى إصلاح السريرة",
-   "effect": "يدعو إلى إصلاح ما لا يراه الناس فينا"
+   "effect": "يدعو إلى إصلاح ما لا يراه الناس فينا",
+   "nameEn": "Al-Batin",
+   "meaningEn": "The Hidden, who knows every secret; nothing is beyond Him",
+   "effectEn": "Invites us to mend what people do not see in us",
+   "reflectionEn": "Tend to your inner self",
+   "callEn": "Ya Zahir Ya Batin"
   },
   {
    "id": 77,
@@ -832,7 +1284,12 @@
    "call": "يا والي",
    "meaning": "المتولي لتدبير خلقه",
    "reflection": "تُسلّم إليه الأمور كلها",
-   "effect": "يخفف التوتر بتسليم التدبير لله"
+   "effect": "يخفف التوتر بتسليم التدبير لله",
+   "nameEn": "Al-Waali",
+   "meaningEn": "The Governor, who manages all creation",
+   "effectEn": "Eases tension by leaving the planning to Allah",
+   "reflectionEn": "Hand your affairs over to Him",
+   "callEn": "Ya Waali"
   },
   {
    "id": 78,
@@ -840,7 +1297,12 @@
    "call": "يا متعالي",
    "meaning": "المنزّه عن كل ما لا يليق به",
    "reflection": "يُعظَّم به الله عن كل نقص",
-   "effect": "يملأ القلب إجلالاً لله"
+   "effect": "يملأ القلب إجلالاً لله",
+   "nameEn": "Al-Muta'ali",
+   "meaningEn": "The Exalted, above all that does not befit Him",
+   "effectEn": "Fills the heart with reverence",
+   "reflectionEn": "Glorify Him above every flaw",
+   "callEn": "Ya Muta'ali"
   },
   {
    "id": 79,
@@ -848,7 +1310,12 @@
    "call": "يا بر",
    "meaning": "المحسن إلى عباده، الصادق في وعده",
    "reflection": "يدعو إلى البر بالوالدين والناس",
-   "effect": "يبعث على الإحسان، وأوله للوالدين"
+   "effect": "يبعث على الإحسان، وأوله للوالدين",
+   "nameEn": "Al-Barr",
+   "meaningEn": "The Source of goodness, true to His promise",
+   "effectEn": "Moves us to kindness, beginning with our parents",
+   "reflectionEn": "Be good to your parents and to people",
+   "callEn": "Ya Barr"
   },
   {
    "id": 80,
@@ -856,7 +1323,12 @@
    "call": "يا تواب",
    "meaning": "الذي يوفّق للتوبة ويقبلها",
    "reflection": "يُدعى به بعد كل زلّة",
-   "effect": "يجدّد العزم بعد كل زلّة"
+   "effect": "يجدّد العزم بعد كل زلّة",
+   "nameEn": "At-Tawwab",
+   "meaningEn": "The One who guides to repentance and accepts it",
+   "effectEn": "Renews our resolve after every slip",
+   "reflectionEn": "Turn back to Him after each mistake",
+   "callEn": "Ya Tawwab"
   },
   {
    "id": 81,
@@ -864,7 +1336,12 @@
    "call": "يا منتقم",
    "meaning": "الذي يعاقب الظالمين بعدله",
    "reflection": "يسلّي المظلوم ويردع الظالم",
-   "effect": "يصرف القلب عن الانتقام، ويترك الحق لله"
+   "effect": "يصرف القلب عن الانتقام، ويترك الحق لله",
+   "nameEn": "Al-Muntaqim",
+   "meaningEn": "The One who punishes wrongdoers with justice",
+   "effectEn": "Turns the heart away from revenge and leaves justice to Allah",
+   "reflectionEn": "Leave your right with Him",
+   "callEn": "Ya Muntaqim"
   },
   {
    "id": 82,
@@ -872,7 +1349,12 @@
    "call": "يا عفو",
    "meaning": "الذي يمحو الذنب ويتجاوز عنه",
    "reflection": "من دعائه: اللهم إنك عفو تحب العفو فاعفُ عنا",
-   "effect": "يعين على مسامحة الناس وطيّ ما مضى"
+   "effect": "يعين على مسامحة الناس وطيّ ما مضى",
+   "nameEn": "Al-Afuww",
+   "meaningEn": "The Pardoner, who wipes sins away",
+   "effectEn": "Helps us forgive people and let go of the past",
+   "reflectionEn": "Ask: O Allah, You love to pardon, so pardon us",
+   "callEn": "Ya Afuww"
   },
   {
    "id": 83,
@@ -880,7 +1362,12 @@
    "call": "يا رؤوف",
    "meaning": "الشديد الرحمة بعباده",
    "reflection": "يعلّم الرفق بالضعيف والصغير",
-   "effect": "يزيد الرفق بالصغير والضعيف"
+   "effect": "يزيد الرفق بالصغير والضعيف",
+   "nameEn": "Ar-Ra'uf",
+   "meaningEn": "The Most Kind to His servants",
+   "effectEn": "Makes us gentler with the young and the weak",
+   "reflectionEn": "Be gentle with those who need it",
+   "callEn": "Ya Ra'uf"
   },
   {
    "id": 84,
@@ -888,7 +1375,12 @@
    "call": "يا مالك الملك",
    "meaning": "الذي يؤتي الملك من يشاء وينزعه ممن يشاء",
    "reflection": "يهوّن أمر الدنيا في العين",
-   "effect": "يخفف التعلق بالمناصب والأموال"
+   "effect": "يخفف التعلق بالمناصب والأموال",
+   "nameEn": "Malik al-Mulk",
+   "meaningEn": "The Owner of all dominion, who gives it and takes it",
+   "effectEn": "Loosens our attachment to position and wealth",
+   "reflectionEn": "Hold worldly things lightly",
+   "callEn": "Ya Malik al-Mulk"
   },
   {
    "id": 85,
@@ -896,7 +1388,12 @@
    "call": "يا ذا الجلال والإكرام",
    "meaning": "صاحب العظمة والفضل التام",
    "reflection": "يُكثر الداعي من النداء به",
-   "effect": "يجمع في القلب التعظيم والرجاء"
+   "effect": "يجمع في القلب التعظيم والرجاء",
+   "nameEn": "Dhul-Jalali wal-Ikram",
+   "meaningEn": "The Lord of Majesty and Generosity",
+   "effectEn": "Joins reverence and hope in the heart",
+   "reflectionEn": "Call on Him by this name often",
+   "callEn": "Ya Dhal-Jalali wal-Ikram"
   },
   {
    "id": 86,
@@ -904,7 +1401,12 @@
    "call": "يا مقسط",
    "meaning": "العادل في حكمه بين خلقه",
    "reflection": "يدعو إلى القسط في كل معاملة",
-   "effect": "يعين على الإنصاف وقت الخلاف"
+   "effect": "يعين على الإنصاف وقت الخلاف",
+   "nameEn": "Al-Muqsit",
+   "meaningEn": "The Equitable in His judgement",
+   "effectEn": "Helps us stay fair in disagreement",
+   "reflectionEn": "Be fair in every dealing",
+   "callEn": "Ya Muqsit"
   },
   {
    "id": 87,
@@ -912,7 +1414,12 @@
    "call": "يا جامع",
    "meaning": "الذي يجمع الخلق ليوم لا ريب فيه",
    "reflection": "يُسأل به جمع الشمل والقلوب",
-   "effect": "يبعث الأمل في اجتماع من تفرقوا"
+   "effect": "يبعث الأمل في اجتماع من تفرقوا",
+   "nameEn": "Al-Jami'",
+   "meaningEn": "The Gatherer of people for a day without doubt",
+   "effectEn": "Revives hope that those apart will meet again",
+   "reflectionEn": "Ask Him to unite hearts and families",
+   "callEn": "Ya Jami'"
   },
   {
    "id": 88,
@@ -920,7 +1427,12 @@
    "call": "يا غني",
    "meaning": "الذي لا يحتاج إلى أحد، والكل محتاج إليه",
    "reflection": "يُستغنى به عن الناس",
-   "effect": "يعلّم القناعة والاستغناء عن الناس"
+   "effect": "يعلّم القناعة والاستغناء عن الناس",
+   "nameEn": "Al-Ghani",
+   "meaningEn": "The Self-Sufficient, whom all need",
+   "effectEn": "Teaches contentment and independence from people",
+   "reflectionEn": "Be content with what He gives",
+   "callEn": "Ya Ghani"
   },
   {
    "id": 89,
@@ -928,7 +1440,12 @@
    "call": "يا مغني",
    "meaning": "الذي يغني من يشاء من فضله",
    "reflection": "يُسأل به الغنى بالحلال",
-   "effect": "يوجّه الطلب إلى باب لا يُغلق"
+   "effect": "يوجّه الطلب إلى باب لا يُغلق",
+   "nameEn": "Al-Mughni",
+   "meaningEn": "The Enricher, who gives from His bounty",
+   "effectEn": "Sends our request to a door that never closes",
+   "reflectionEn": "Ask Him for lawful plenty",
+   "callEn": "Ya Mughni"
   },
   {
    "id": 90,
@@ -936,7 +1453,12 @@
    "call": "يا مانع",
    "meaning": "الذي يمنع ما يشاء بحكمته ويحمي من يشاء",
    "reflection": "يُرضى بمنعه، فقد يكون عين العطاء",
-   "effect": "يعين على قبول ما لم يُكتب لنا"
+   "effect": "يعين على قبول ما لم يُكتب لنا",
+   "nameEn": "Al-Mani'",
+   "meaningEn": "The One who withholds and protects, in wisdom",
+   "effectEn": "Helps us accept what was not written for us",
+   "reflectionEn": "What is withheld may be a gift",
+   "callEn": "Ya Mani'"
   },
   {
    "id": 91,
@@ -944,7 +1466,12 @@
    "call": "يا ضار يا نافع",
    "meaning": "الذي بيده الضر، لا يقع إلا بإذنه",
    "reflection": "يُذكر مع النافع، فلا يُخاف إلا الله",
-   "effect": "يحرّر من الخوف من الناس"
+   "effect": "يحرّر من الخوف من الناس",
+   "nameEn": "Ad-Darr",
+   "meaningEn": "The One without whose leave no harm occurs",
+   "effectEn": "Frees us from fear of people",
+   "reflectionEn": "Fear none but Allah",
+   "callEn": "Ya Darr Ya Nafi'"
   },
   {
    "id": 92,
@@ -952,7 +1479,12 @@
    "call": "يا ضار يا نافع",
    "meaning": "الذي بيده النفع كله",
    "reflection": "يُسأل به النفع في العلم والعمل",
-   "effect": "يدعو إلى أن يكون فينا نفع لغيرنا"
+   "effect": "يدعو إلى أن يكون فينا نفع لغيرنا",
+   "nameEn": "An-Nafi'",
+   "meaningEn": "The One in whose hand is all benefit",
+   "effectEn": "Calls us to be useful to others",
+   "reflectionEn": "Ask for knowledge and work that bring benefit",
+   "callEn": "Ya Darr Ya Nafi'"
   },
   {
    "id": 93,
@@ -960,7 +1492,12 @@
    "call": "يا نور",
    "meaning": "منوّر السماوات والأرض وهادي أهلهما",
    "reflection": "يُسأل به نور القلب والبصيرة",
-   "effect": "يبعث على البصيرة حين تلتبس الأمور"
+   "effect": "يبعث على البصيرة حين تلتبس الأمور",
+   "nameEn": "An-Nur",
+   "meaningEn": "The Light of the heavens and the earth",
+   "effectEn": "Brings insight when things are unclear",
+   "reflectionEn": "Ask Him for light in your heart",
+   "callEn": "Ya Nur"
   },
   {
    "id": 94,
@@ -968,7 +1505,12 @@
    "call": "يا هادي",
    "meaning": "الذي يهدي من يشاء إلى الحق",
    "reflection": "يُدعى به عند الحيرة",
-   "effect": "يطمئن الحائر بأن الهداية تُطلب فتُعطى"
+   "effect": "يطمئن الحائر بأن الهداية تُطلب فتُعطى",
+   "nameEn": "Al-Hadi",
+   "meaningEn": "The Guide to the truth",
+   "effectEn": "Reassures the confused that guidance is given to those who ask",
+   "reflectionEn": "Ask Him whenever you are unsure",
+   "callEn": "Ya Hadi"
   },
   {
    "id": 95,
@@ -976,7 +1518,12 @@
    "call": "يا بديع",
    "meaning": "الذي أبدع الخلق على غير مثال",
    "reflection": "يفتح العين على جمال الخلق",
-   "effect": "يوقظ الدهشة أمام جمال الخلق"
+   "effect": "يوقظ الدهشة أمام جمال الخلق",
+   "nameEn": "Al-Badi'",
+   "meaningEn": "The Originator, who creates without any model",
+   "effectEn": "Wakes wonder at the beauty of creation",
+   "reflectionEn": "Notice something beautiful today",
+   "callEn": "Ya Badi'"
   },
   {
    "id": 96,
@@ -984,7 +1531,12 @@
    "call": "يا باقي",
    "meaning": "الدائم الذي لا يفنى",
    "reflection": "يهوّن فراق كل فانٍ",
-   "effect": "يعزّي في كل فقد، فهو الباقي سبحانه"
+   "effect": "يعزّي في كل فقد، فهو الباقي سبحانه",
+   "nameEn": "Al-Baqi",
+   "meaningEn": "The Everlasting, who never perishes",
+   "effectEn": "Consoles us in every loss, for He remains",
+   "reflectionEn": "What passes is lighter when He remains",
+   "callEn": "Ya Baqi"
   },
   {
    "id": 97,
@@ -992,7 +1544,12 @@
    "call": "يا وارث",
    "meaning": "الذي يبقى بعد فناء خلقه، وإليه يرجع كل شيء",
    "reflection": "يذكّر أن ما في اليد أمانة",
-   "effect": "يخفف الحرص على ما سنتركه"
+   "effect": "يخفف الحرص على ما سنتركه",
+   "nameEn": "Al-Warith",
+   "meaningEn": "The Inheritor, who remains when all is gone",
+   "effectEn": "Eases our grip on what we will leave behind",
+   "reflectionEn": "What you hold is a trust",
+   "callEn": "Ya Warith"
   },
   {
    "id": 98,
@@ -1000,7 +1557,12 @@
    "call": "يا رشيد",
    "meaning": "الذي يدبّر الأمور بأتم الصواب، ويرشد خلقه",
    "reflection": "يُسأل به الرشد عند اتخاذ القرار",
-   "effect": "يهدّئ التردد قبل القرار"
+   "effect": "يهدّئ التردد قبل القرار",
+   "nameEn": "Ar-Rashid",
+   "meaningEn": "The One who directs all things rightly",
+   "effectEn": "Calms hesitation before a decision",
+   "reflectionEn": "Ask Him for right judgement",
+   "callEn": "Ya Rashid"
   },
   {
    "id": 99,
@@ -1008,7 +1570,12 @@
    "call": "يا صبور",
    "meaning": "الذي لا يعجّل بعقوبة العصاة مع قدرته",
    "reflection": "يُستعان به على الصبر الجميل",
-   "effect": "يطيل النفس، ويعين على الصبر الجميل"
+   "effect": "يطيل النفس، ويعين على الصبر الجميل",
+   "nameEn": "As-Sabur",
+   "meaningEn": "The Patient, who does not rush to punish",
+   "effectEn": "Lengthens our patience and makes it beautiful",
+   "reflectionEn": "Ask Him to help you be patient",
+   "callEn": "Ya Sabur"
   }
  ]
 }

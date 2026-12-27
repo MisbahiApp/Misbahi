@@ -24,6 +24,7 @@
 • آية كل يوم فيها بشرى أو حكمة، مع إشعار اختياري
 • أسماء الله الحسنى ومعانيها، وتقدر تسبّح بها بصوتك
 • أربعة ألوان: وردي، وردي ليلي، أخضر وذهبي معتق، فيروزي
+• عربي وإنجليزي
 • سجل يومي وأسبوعي
 • عدّ باللمس للأماكن الهادئة
 • بدون إعلانات ولا حساب، وسجلك يبقى على جوالك
@@ -54,7 +55,9 @@ Misbahi keeps remembrance of Allah close, wherever your day takes you. Say your 
 • Tap to count in quiet places
 • No ads and no account. Your history stays on your phone
 
-The app's screens and voice recognition are in Arabic.
+The app works in Arabic and English. In English, every dhikr, name and verse is shown in Arabic with its pronunciation or meaning. Dhikr is recited in Arabic.
+
+Breathing exercise: Coach Tahani Al Taha.
 
 ---
 

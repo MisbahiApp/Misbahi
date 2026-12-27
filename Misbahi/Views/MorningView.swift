@@ -4,6 +4,7 @@ import UIKit
 /// Shown once each morning: three calm breaths with «يا رب» and «يا الله», then the name of the day.
 struct MorningView: View {
     static let enabledKey = "morningBreath"
+    static var credit: String { L("مرجع فقرة التنفس: كوتش تهاني الطه", "Breathing exercise: Coach Tahani Al Taha") }
     static let lastShownKey = "morningLastShown"
 
     /// True the first time the app is opened between 4 and 11 in the morning.
@@ -34,7 +35,7 @@ struct MorningView: View {
         VStack(spacing: 0) {
             HStack {
                 Spacer()
-                Button(isDone ? "إغلاق" : "تخطي") { dismiss() }.buttonStyle(OutlineButton())
+                Button(isDone ? L("إغلاق", "Close") : L("تخطي", "Skip")) { dismiss() }.buttonStyle(OutlineButton())
             }
             .padding(.horizontal, 20)
             .padding(.top, 8)
@@ -61,10 +62,11 @@ struct MorningView: View {
                 Text(title(moment)).font(Theme.naskh(34, relativeTo: .largeTitle)).foregroundStyle(Theme.accent)
                 circle(moment)
                 roundMarks(moment)
-                Text("تنفّس براحتك، وإذا حسّيت بدوخة ارجع لنفَسك الطبيعي.")
+                Text(L("تنفّس براحتك، وإذا حسّيت بدوخة ارجع لنفَسك الطبيعي.", "Breathe comfortably. If you feel dizzy, return to your normal breathing."))
                     .font(.footnote)
                     .foregroundStyle(Theme.soft)
                     .multilineTextAlignment(.center)
+                Text(Self.credit).font(.footnote.weight(.medium)).foregroundStyle(Theme.ink).multilineTextAlignment(.center)
                 Spacer(minLength: 0)
             }
             .padding(20)
@@ -81,9 +83,9 @@ struct MorningView: View {
 
     private func title(_ moment: BreathingPlan.Moment) -> String {
         switch moment {
-        case .getReady: return "صباحك ذكر وطمأنينة"
+        case .getReady: return L("صباحك ذكر وطمأنينة", "A morning of remembrance and calm")
         case .breathing(_, let phase, _, _): return phase.title
-        case .finished: return "تقبّل الله"
+        case .finished: return L("تقبّل الله", "May Allah accept")
         }
     }
 
@@ -101,11 +103,11 @@ struct MorningView: View {
     private func circle(_ moment: BreathingPlan.Moment) -> some View {
         let full = fullness(moment)
         let scale = reduceMotion ? 0.85 : 0.6 + 0.4 * full
-        var words = "استعد"
+        var words = L("استعد", "Get ready")
         var second = ""
         if case .breathing(_, let phase, let s, _) = moment {
             words = phase.words
-            second = s.arabic
+            second = s.digits
         }
         return ZStack {
             BeadRing(lit: Int((full * 33).rounded()), beads: 33)
@@ -121,7 +123,7 @@ struct MorningView: View {
         }
         .frame(maxWidth: 350)
         .accessibilityElement(children: .ignore)
-        .accessibilityLabel("\(title(moment))، \(words)")
+        .accessibilityLabel(L("\(title(moment))، \(words)", "\(title(moment)), \(words)"))
     }
 
     private func roundMarks(_ moment: BreathingPlan.Moment) -> some View {
@@ -140,16 +142,16 @@ struct MorningView: View {
     private var nameOfTheDay: some View {
         ScrollView {
             VStack(spacing: 20) {
-                Text("اسم اليوم").font(.footnote.weight(.semibold)).foregroundStyle(Theme.soft)
+                Text(L("اسم اليوم", "Name of the day")).font(.footnote.weight(.semibold)).foregroundStyle(Theme.soft)
                 if let name {
                     NameSummary(name: name)
-                    Button("التسبيح بـ «\(name.call)»") {
+                    Button(L("التسبيح بـ «\(name.call)»", "Repeat “\(name.callEn)”")) {
                         count(name.dhikr)
                         dismiss()
                     }
                     .buttonStyle(FilledButton())
                 }
-                Button("إلى التطبيق") { dismiss() }.buttonStyle(OutlineButton())
+                Button(L("إلى التطبيق", "Go to the app")) { dismiss() }.buttonStyle(OutlineButton())
             }
             .frame(maxWidth: .infinity)
             .padding(24)
@@ -165,9 +167,10 @@ struct NameSummary: View {
     var body: some View {
         VStack(spacing: 18) {
             Text(name.name).font(Theme.naskh(46, relativeTo: .largeTitle)).foregroundStyle(Theme.accent)
-            block("المعنى", name.meaning)
-            block("عند تكراره بحضور قلب", name.effect)
-            block("كيف نعيش به", name.reflection)
+            if LanguageStore.shared.isEnglish { Text(name.nameEn).font(.title2.weight(.semibold)).foregroundStyle(Theme.ink) }
+            block(L("المعنى", "Meaning"), L(name.meaning, name.meaningEn))
+            block(L("عند تكراره بحضور قلب", "When repeated with presence of heart"), L(name.effect, name.effectEn))
+            block(L("كيف نعيش به", "Living by it"), L(name.reflection, name.reflectionEn))
         }
         .multilineTextAlignment(.center)
     }

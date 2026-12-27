@@ -7,18 +7,18 @@ struct BreathingPlan {
 
         var title: String {
             switch self {
-            case .inhale: return "شهيق"
-            case .hold: return "احبس النفس"
-            case .exhale: return "زفير"
+            case .inhale: return L("شهيق", "Breathe in")
+            case .hold: return L("احبس النفس", "Hold")
+            case .exhale: return L("زفير", "Breathe out")
             }
         }
 
         /// What the heart says in this phase. The held breath is silent.
         var words: String {
             switch self {
-            case .inhale: return "يا رب"
+            case .inhale: return L("يا رب", "Ya Rabb")
             case .hold: return ""
-            case .exhale: return "يا الله"
+            case .exhale: return L("يا الله", "Ya Allah")
             }
         }
     }

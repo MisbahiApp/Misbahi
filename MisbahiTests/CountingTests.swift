@@ -47,7 +47,9 @@ final class CountingTests: XCTestCase {
         XCTAssertEqual(content.names.count, 99)
         XCTAssertGreaterThan(content.verses.count, 30)
         XCTAssertNotEqual(content.verse(on: Date()), content.verse(on: Date().addingTimeInterval(86_400)))
+        for verse in content.verses { XCTAssertFalse(verse.textEn.isEmpty || verse.surahEn.isEmpty, verse.ref) }
         for name in content.names {
+            XCTAssertFalse([name.nameEn, name.callEn, name.meaningEn, name.effectEn, name.reflectionEn].contains(""), name.name)
             XCTAssertEqual(count(name.call, in: rep(name.call, 33)), 33, name.call)
         }
     }
