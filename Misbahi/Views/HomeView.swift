@@ -77,11 +77,11 @@ struct HomeView: View {
                     Button { model.stopWaiting(); showSettings = true } label: { Label(L("الإعدادات", "Settings"), systemImage: "gearshape.fill") }
                 }
             }
-            .sheet(item: $editing, onDismiss: listenAgain) { EditorView(dhikr: $0) }
-            .sheet(isPresented: $showStats, onDismiss: listenAgain) { StatsView() }
-            .sheet(isPresented: $showSettings, onDismiss: listenAgain) { SettingsView() }
+            .sheet(item: $editing, onDismiss: listenAgain) { EditorView(dhikr: $0).appStyle() }
+            .sheet(isPresented: $showStats, onDismiss: listenAgain) { StatsView().appStyle() }
+            .sheet(isPresented: $showSettings, onDismiss: listenAgain) { SettingsView().appStyle() }
             .fullScreenCover(isPresented: $showMorning, onDismiss: morningClosed) {
-                MorningView(name: DailyContent.shared.name(on: today)) { afterMorning = $0 }
+                MorningView(name: DailyContent.shared.name(on: today)) { afterMorning = $0 }.appStyle()
             }
             .onAppear {
                 openMorningIfDue()
@@ -90,7 +90,7 @@ struct HomeView: View {
         }
         // Outside the stack, so counting can also start from the names screen.
         .fullScreenCover(isPresented: Binding(get: { model.dhikr != nil }, set: { if !$0 { model.close() } }), onDismiss: listenAgain) {
-            CounterView()
+            CounterView().appStyle()
         }
         .onChange(of: scenePhase) { _, phase in
             guard phase == .active else { return }

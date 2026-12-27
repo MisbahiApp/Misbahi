@@ -8,15 +8,26 @@ final class Announcer: NSObject {
     /// Called with true when the app starts making sound and false when it is done.
     var onSpeaking: ((Bool) -> Void)?
 
-    private let synthesizer = AVSpeechSynthesizer()
-    private let englishVoice = AVSpeechSynthesisVoice(language: "en-US")
-    private let voice = AVSpeechSynthesisVoice(language: "ar-SA") ?? AVSpeechSynthesisVoice(language: "ar-001")
+    /// Looking up voices can take seconds the first time, so it happens once, off the main thread.
+    private enum Voices {
+        static let english = AVSpeechSynthesisVoice(language: "en-US")
+        static let arabic = AVSpeechSynthesisVoice(language: "ar-SA") ?? AVSpeechSynthesisVoice(language: "ar-001")
+    }
+
+    private lazy var synthesizer: AVSpeechSynthesizer = {
+        let new = AVSpeechSynthesizer()
+        new.delegate = self
+        return new
+    }()
     private var player: AVAudioPlayer?
     private var token = 0
 
-    override init() {
-        super.init()
-        synthesizer.delegate = self
+    /// Call when a counting session opens, well before the first alert.
+    func prepare() {
+        Task.detached(priority: .utility) {
+            _ = Voices.arabic
+            _ = Voices.english
+        }
     }
 
     func tick() {
@@ -39,7 +50,7 @@ final class Announcer: NSObject {
     }
 
     func speak(_ sentence: String, inEnglish: Bool = false) {
-        guard let voice = inEnglish ? englishVoice : voice else { return }
+        guard let voice = inEnglish ? Voices.english : Voices.arabic else { return }
         token += 1
         synthesizer.stopSpeaking(at: .immediate)
         let utterance = AVSpeechUtterance(string: sentence)

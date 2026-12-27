@@ -91,6 +91,7 @@ struct NamesView: View {
                 toCount = name
                 selected = nil
             }
+            .appStyle()
             .presentationDetents([.medium, .large])
         }
     }

@@ -214,3 +214,29 @@ struct GlossText: View {
         }
     }
 }
+
+extension View {
+    /// Language, direction and colours. Sheets and full-screen covers take their direction from the
+    /// phone, not from the screen that opened them, so each one needs this too.
+    func appStyle() -> some View { modifier(AppStyle()) }
+}
+
+private struct AppStyle: ViewModifier {
+    func body(content: Content) -> some View {
+        let isEnglish = LanguageStore.shared.isEnglish
+        content
+            .environment(\.layoutDirection, isEnglish ? .leftToRight : .rightToLeft)
+            .environment(\.locale, LanguageStore.shared.locale)
+            .preferredColorScheme(Theme.palette.isLight ? .light : .dark)
+            .tint(Theme.accent)
+            .onAppear { Self.apply(isEnglish) }
+            .onChange(of: isEnglish) { _, new in Self.apply(new) }
+    }
+
+    /// Navigation bars, swipe actions and the back gesture belong to UIKit and follow the window.
+    private static func apply(_ isEnglish: Bool) {
+        for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
+            scene.traitOverrides.layoutDirection = isEnglish ? .leftToRight : .rightToLeft
+        }
+    }
+}

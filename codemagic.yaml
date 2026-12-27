@@ -26,10 +26,18 @@ workflows:
           mkdir -p screenshots
           xcrun simctl bootstatus "$SIM" -b
           xcrun simctl install "$SIM" build/dd/Build/Products/Debug-iphonesimulator/Misbahi.app
+          # A picture of the launch screen is small, so wait until real content is on screen.
+          ready() {
+            t=0
+            until [ "$(wc -c < "screenshots/$1.png" 2>/dev/null || echo 0)" -gt 160000 ] || [ $t -ge 60 ]; do
+              sleep 1; t=$((t+1)); xcrun simctl io "$SIM" screenshot "screenshots/$1.png" 2>/dev/null
+            done
+            echo "$1: first content after about ${t}s"
+          }
           shot() {
             name="$1"; shift
             xcrun simctl launch --terminate-running-process "$SIM" com.misbahiapp.misbahi "$@"
-            sleep 6
+            ready "$name"; sleep 2
             xcrun simctl io "$SIM" screenshot "screenshots/$name.png"
           }
           shot welcome -didOnboard NO -language ar
@@ -37,8 +45,9 @@ workflows:
           shot home-en -didOnboard YES -language en -morningBreath NO
           for p in rose roseNight emerald turquoise; do shot "home-$p" -didOnboard YES -palette "$p" -language ar -morningBreath NO; done
           xcrun simctl launch --terminate-running-process "$SIM" com.misbahiapp.misbahi -didOnboard YES -showMorning YES -language ar
-          sleep 7; xcrun simctl io "$SIM" screenshot screenshots/morning-breath.png
-          sleep 38; xcrun simctl io "$SIM" screenshot screenshots/morning-name.png
+          ready morning-breath; sleep 4
+          xcrun simctl io "$SIM" screenshot screenshots/morning-breath.png
+          sleep 40; xcrun simctl io "$SIM" screenshot screenshots/morning-name.png
     artifacts:
       - build.log
       - screenshots/*.png

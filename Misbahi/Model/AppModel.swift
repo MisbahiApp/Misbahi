@@ -149,6 +149,7 @@ final class AppModel {
         }
         committed = state
         UIApplication.shared.isIdleTimerDisabled = true
+        announcer.prepare()
         listen(hints(for: dhikr))
         if confirm, isListening, isOn(Setting.speakAlerts) { announcer.speak(L("تفضل، أعد لك", "Go ahead, I'm counting"), inEnglish: LanguageStore.shared.isEnglish) }
         // So a goal reached while the phone is locked can show on the lock screen.

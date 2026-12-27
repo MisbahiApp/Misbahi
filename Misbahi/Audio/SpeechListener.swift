@@ -80,9 +80,10 @@ final class SpeechListener {
     /// The current segment is closed; the next transcript starts from nothing.
     @ObservationIgnored var onSegmentEnd: (() -> Void)?
 
-    @ObservationIgnored private let audioEngine = AVAudioEngine()
+    // Made on first use: audio and speech services are slow to start and must not hold up the first screen.
+    @ObservationIgnored private lazy var audioEngine = AVAudioEngine()
     @ObservationIgnored private let feed = AudioFeed()
-    @ObservationIgnored private let recognizer = SFSpeechRecognizer(locale: Locale(identifier: "ar-SA"))
+    @ObservationIgnored private lazy var recognizer = SFSpeechRecognizer(locale: Locale(identifier: "ar-SA"))
     @ObservationIgnored private var task: SFSpeechRecognitionTask?
     @ObservationIgnored private var generation = 0
     @ObservationIgnored private var hints: [String] = []
@@ -166,7 +167,7 @@ final class SpeechListener {
 
     private func startAudio() throws {
         let session = AVAudioSession.sharedInstance()
-        try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetooth, .mixWithOthers])
+        try session.setCategory(.playAndRecord, mode: .default, options: [.defaultToSpeaker, .allowBluetoothHFP, .mixWithOthers])
         try session.setAllowHapticsAndSystemSoundsDuringRecording(true)
         try session.setActive(true)
         let input = audioEngine.inputNode
@@ -314,7 +315,7 @@ final class SpeechListener {
                 }
             }
         })
-        observers.append(center.addObserver(forName: .AVAudioEngineConfigurationChange, object: audioEngine, queue: .main) { [weak self] _ in
+        observers.append(center.addObserver(forName: .AVAudioEngineConfigurationChange, object: nil, queue: .main) { [weak self] _ in
             MainActor.assumeIsolated {
                 guard let self, self.wantsToListen, self.status != .interrupted else { return }
                 self.closeCurrentRequest()
