@@ -33,6 +33,7 @@ struct OnboardingView: View {
             .frame(maxWidth: 520)
             .frame(maxWidth: .infinity)
         }
+        .id(LanguageStore.shared.layoutID)
         .background(Theme.backdrop.ignoresSafeArea())
     }
 }

@@ -9,6 +9,11 @@ final class LanguageStore: @unchecked Sendable {
     static let key = "language"
 
     private(set) var isEnglish: Bool
+    /// Goes up once the window has really turned round, so lists can be built again the right way.
+    private(set) var turns = 0
+    /// Identity for lists and scrolling views. Rows built for one direction show mirrored,
+    /// like a reflection, if the direction changes underneath them.
+    var layoutID: String { "\(isEnglish)-\(turns)" }
 
     private init() {
         switch UserDefaults.standard.string(forKey: Self.key) {
@@ -22,6 +27,19 @@ final class LanguageStore: @unchecked Sendable {
     func choose(english: Bool) {
         isEnglish = english
         UserDefaults.standard.set(english ? "en" : "ar", forKey: Self.key)
+        useForSystemParts()
+    }
+
+    func windowTurned() { turns += 1 }
+
+    /// Tells the system which language this app is in. It is read only when the app starts, so
+    /// this also runs before launch, and then the app starts in the right direction by itself.
+    func matchSystemParts() {
+        if Locale.preferredLanguages.first?.hasPrefix(isEnglish ? "en" : "ar") != true { useForSystemParts() }
+    }
+
+    private func useForSystemParts() {
+        UserDefaults.standard.set([isEnglish ? "en" : "ar"], forKey: "AppleLanguages")
     }
 
     var locale: Locale { Locale(identifier: isEnglish ? "en" : "ar") }

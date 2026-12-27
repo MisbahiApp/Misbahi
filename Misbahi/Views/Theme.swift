@@ -236,8 +236,13 @@ private struct AppStyle: ViewModifier {
 
     /// Navigation bars, swipe actions and the back gesture belong to UIKit and follow the window.
     private static func apply(_ isEnglish: Bool) {
+        let direction: UITraitEnvironmentLayoutDirection = isEnglish ? .leftToRight : .rightToLeft
+        var turned = false
         for case let scene as UIWindowScene in UIApplication.shared.connectedScenes {
-            scene.traitOverrides.layoutDirection = isEnglish ? .leftToRight : .rightToLeft
+            if scene.traitCollection.layoutDirection != direction { turned = true }
+            scene.traitOverrides.layoutDirection = direction
         }
+        // After the window has passed the new direction on to everything in it.
+        if turned { DispatchQueue.main.async { LanguageStore.shared.windowTurned() } }
     }
 }

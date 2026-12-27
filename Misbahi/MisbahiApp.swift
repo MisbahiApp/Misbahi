@@ -1,6 +1,13 @@
 import SwiftUI
 
 @main
+enum Launcher {
+    @MainActor static func main() {
+        LanguageStore.shared.matchSystemParts()
+        MisbahiApp.main()
+    }
+}
+
 struct MisbahiApp: App {
     @State private var model = AppModel()
     @AppStorage(AppModel.Setting.didOnboard) private var didOnboard = false
@@ -39,5 +46,12 @@ private struct RootView: View {
             if didOnboard { HomeView() } else { OnboardingView() }
         }
         .appStyle()
+        #if DEBUG
+        .task { // for screenshots: change the language while the app is open
+            guard UserDefaults.standard.bool(forKey: "switchLanguage") else { return }
+            try? await Task.sleep(for: .seconds(4))
+            LanguageStore.shared.choose(english: !LanguageStore.shared.isEnglish)
+        }
+        #endif
     }
 }

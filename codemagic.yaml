@@ -47,6 +47,17 @@ workflows:
           shot quran-list -didOnboard YES -language ar -morningBreath NO -openQuran list
           shot quran-page -didOnboard YES -language ar -morningBreath NO -openQuran 50
           shot quran-surah -didOnboard YES -language en -morningBreath NO -palette emerald -openQuran 293
+          # The language changed while the app is open, both ways, and English on an Arabic phone.
+          shot switched-to-en -didOnboard YES -language ar -morningBreath NO -switchLanguage YES
+          sleep 6; xcrun simctl io "$SIM" screenshot screenshots/switched-to-en.png
+          shot switched-to-ar -didOnboard YES -language en -morningBreath NO -switchLanguage YES
+          sleep 6; xcrun simctl io "$SIM" screenshot screenshots/switched-to-ar.png
+          xcrun simctl terminate "$SIM" com.misbahiapp.misbahi || true
+          xcrun simctl spawn "$SIM" defaults delete com.misbahiapp.misbahi AppleLanguages || true
+          xcrun simctl spawn "$SIM" defaults write -g AppleLanguages -array ar
+          shot arabic-phone-en -didOnboard YES -language en -morningBreath NO
+          shot arabic-phone-en-switched -didOnboard YES -language ar -morningBreath NO -switchLanguage YES
+          sleep 6; xcrun simctl io "$SIM" screenshot screenshots/arabic-phone-en-switched.png
           xcrun simctl launch --terminate-running-process "$SIM" com.misbahiapp.misbahi -didOnboard YES -showMorning YES -language ar
           ready morning-breath; sleep 4
           xcrun simctl io "$SIM" screenshot screenshots/morning-breath.png

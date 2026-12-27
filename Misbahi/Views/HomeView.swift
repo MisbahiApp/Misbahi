@@ -68,6 +68,7 @@ struct HomeView: View {
                     ForEach(Dhikr.suggestions) { row($0) }
                 }
             }
+            .id(LanguageStore.shared.layoutID)
             .listStyle(.plain)
             .scrollContentBackground(.hidden)
             .background(Theme.backdrop.ignoresSafeArea())

@@ -75,6 +75,7 @@ struct SettingsView: View {
                     LabeledContent(L("الإصدار", "Version"), value: Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "")
                 }
             }
+            .id(LanguageStore.shared.layoutID)
             .navigationTitle(L("الإعدادات", "Settings"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar { ToolbarItem(placement: .confirmationAction) { Button(L("تم", "Done")) { dismiss() } } }
