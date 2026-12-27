@@ -44,6 +44,9 @@ workflows:
           shot welcome-en -didOnboard NO -language en
           shot home-en -didOnboard YES -language en -morningBreath NO
           for p in rose roseNight emerald turquoise; do shot "home-$p" -didOnboard YES -palette "$p" -language ar -morningBreath NO; done
+          shot quran-list -didOnboard YES -language ar -morningBreath NO -openQuran list
+          shot quran-page -didOnboard YES -language ar -morningBreath NO -openQuran 50
+          shot quran-surah -didOnboard YES -language en -morningBreath NO -palette emerald -openQuran 293
           xcrun simctl launch --terminate-running-process "$SIM" com.misbahiapp.misbahi -didOnboard YES -showMorning YES -language ar
           ready morning-breath; sleep 4
           xcrun simctl io "$SIM" screenshot screenshots/morning-breath.png

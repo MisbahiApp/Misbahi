@@ -1,0 +1,7 @@
+Quran text: Tanzil Quran Text (Uthmani)
+Copyright (C) 2007-2021 Tanzil Project, https://tanzil.net
+License: Creative Commons Attribution 3.0
+
+The words are Tanzil's, unchanged. Pause, quarter and prostration marks come from Tanzil's
+edition with pause marks. The basmala before a surah is shown by the app as a heading.
+Please check tanzil.net for updates of the text.

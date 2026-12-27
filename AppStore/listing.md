@@ -20,6 +20,8 @@
 • هدف تحدده أنت، مع جرس وكلام واهتزاز عند الوصول
 • يكمل العد والشاشة مقفولة
 • تدريب على نطقك إذا احتجت
+• المصحف كاملاً بدون إنترنت، بصفحات مصحف المدينة
+• ورد يومي على اتفاقك: حزب أو جزء أو سورة أو صفحات، مع تذكير ومتابعة الختمة
 • نَفَس الصباح: ثلاثة أنفاس هادئة مع «يا رب» و«يا الله»، ثم اسم اليوم
 • آية كل يوم فيها بشرى أو حكمة، مع إشعار اختياري
 • أسماء الله الحسنى ومعانيها، وتقدر تسبّح بها بصوتك
@@ -48,6 +50,8 @@ Misbahi keeps remembrance of Allah close, wherever your day takes you. Say your 
 • Tasbih al-Zahra in its three stages (34, 33, 33), moving on by itself
 • Your own goal, with a chime, spoken words and vibration when you reach it
 • Keeps counting with the screen locked
+• The whole Quran in Arabic, offline, following the pages of the Madinah Mushaf
+• A daily reading plan: a hizb, a juz, a surah or pages, with a reminder and progress
 • A calm morning start: three slow breaths with "Ya Rabb" and "Ya Allah", then a Name for the day
 • A verse of glad tidings or wisdom every day, with an optional reminder
 • The 99 Names of Allah with short meanings

@@ -10,11 +10,12 @@ struct HomeView: View {
     @Environment(\.scenePhase) private var scenePhase
     @State private var showMorning = false
     @State private var afterMorning: Dhikr?
+    @State private var path = NavigationPath()
 
     private var isWaiting: Bool { model.mode == .waitingForRequest }
 
     var body: some View {
-        NavigationStack {
+        NavigationStack(path: $path) {
             List {
                 Section { listenPanel }
                     .listRowBackground(Color.clear)
@@ -33,6 +34,7 @@ struct HomeView: View {
                         .contentShape(Rectangle())
                     }
                     .buttonStyle(.plain)
+                    NavigationLink(value: "quran") { WirdCard() }
                     if let verse = DailyContent.shared.verse(on: today) { VerseCard(verse: verse) }
                     NavigationLink { NamesView() } label: {
                         VStack(alignment: .leading, spacing: 4) {
@@ -83,7 +85,11 @@ struct HomeView: View {
             .fullScreenCover(isPresented: $showMorning, onDismiss: morningClosed) {
                 MorningView(name: DailyContent.shared.name(on: today)) { afterMorning = $0 }.appStyle()
             }
+            .navigationDestination(for: String.self) { _ in MushafView() }
             .onAppear {
+                #if DEBUG
+                if path.isEmpty, UserDefaults.standard.string(forKey: "openQuran") != nil { path.append("quran") } // for screenshots
+                #endif
                 openMorningIfDue()
                 listenAgain()
             }

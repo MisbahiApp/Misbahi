@@ -63,6 +63,7 @@ struct SettingsView: View {
                 }
                 Section(L("المراجع", "Credits")) {
                     Text(MorningView.credit)
+                    Link(L("نص القرآن: مشروع تنزيل، tanzil.net، برخصة CC BY 3.0", "Quran text: Tanzil Project, tanzil.net, CC BY 3.0"), destination: URL(string: "https://tanzil.net")!)
                     Text(L("الخط العربي: أميري، برخصة SIL OFL", "Arabic typeface: Amiri, under the SIL Open Font License"))
                 }
                 Section {

@@ -15,7 +15,10 @@ struct MisbahiApp: App {
             switch phase {
             case .active:
                 model.appBecameActive()
-                Task { await DailyReminder.refresh() }
+                Task {
+                    await DailyReminder.refresh()
+                    await model.wird.refreshReminders()
+                }
                 if didOnboard { model.listenIfWanted() }
             case .background:
                 // Only an open counting session keeps the microphone on in the background.

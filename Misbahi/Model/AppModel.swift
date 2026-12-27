@@ -10,6 +10,7 @@ final class AppModel {
     enum Mode { case idle, waitingForRequest, counting, teaching }
 
     let store: Store
+    let wird = WirdStore()
     let listener = SpeechListener()
     @ObservationIgnored private let announcer = Announcer()
 
@@ -24,7 +25,7 @@ final class AppModel {
     private(set) var isListening = false
     @ObservationIgnored private var committed = CountState()
     @ObservationIgnored private var stages: [CountingStage] = []
-    @ObservationIgnored private var isHoldingListening = false
+    @ObservationIgnored private var holds = 0 // screens open right now that need quiet
     @ObservationIgnored private var requestTimer: Task<Void, Never>?
     @ObservationIgnored private var teachHandler: ((String) -> Void)?
 
@@ -57,7 +58,7 @@ final class AppModel {
     // MARK: Asking by voice
 
     func waitForRequest() {
-        guard dhikr == nil, !isHoldingListening else { return }
+        guard dhikr == nil, holds == 0 else { return }
         mode = .waitingForRequest
         heard = ""
         hint = nil
@@ -67,7 +68,7 @@ final class AppModel {
 
     /// Screens such as the morning breath and the names stay quiet: nothing listens behind them.
     func holdListening(_ hold: Bool) {
-        isHoldingListening = hold
+        holds = max(0, holds + (hold ? 1 : -1))
         if hold { stopWaiting() }
     }
 
