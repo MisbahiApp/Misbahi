@@ -5,6 +5,7 @@ struct SettingsView: View {
     @Environment(\.dismiss) private var dismiss
     @AppStorage(AppModel.Setting.listenOnOpen) private var listenOnOpen = true
     @AppStorage(AppModel.Setting.speakAlerts) private var speakAlerts = true
+    @AppStorage(AppModel.Setting.speakEvery) private var speakEvery = AppModel.Setting.defaultSpeakEvery
     @AppStorage(AppModel.Setting.haptics) private var haptics = true
     @AppStorage(DailyReminder.enabledKey) private var dailyVerse = false
     @AppStorage(DailyReminder.minutesKey) private var dailyMinutes = DailyReminder.defaultMinutes
@@ -31,8 +32,12 @@ struct SettingsView: View {
                 Section {
                     Toggle(L("يسمعني أول ما أفتح التطبيق", "Listen as soon as I open the app"), isOn: $listenOnOpen)
                     Toggle(L("تنبيه بالكلام عند الهدف", "Speak when I reach my goal"), isOn: $speakAlerts)
+                    Picker(L("قول العدد بصوت عالٍ", "Say the count aloud"), selection: $speakEvery) {
+                        Text(L("عند الهدف فقط", "Only at my goal")).tag(0)
+                        ForEach([10, 33, 100], id: \.self) { Text(L("كل \($0.digits)", "Every \($0.digits)")).tag($0) }
+                    }
                     Toggle(L("اهتزاز خفيف مع كل تسبيحة", "Light vibration with each count"), isOn: $haptics)
-                } footer: { Text(L("العد يتوقف لحظة كلام التطبيق فقط، عشان ما يعد صوته.", "Counting pauses only while the app is speaking, so it doesn't count its own voice.")) }
+                } footer: { Text(L("في أي وقت أثناء العد، قل «كم وصلت؟» ويجاوبك بالصوت. العد يتوقف لحظة كلام التطبيق فقط، عشان ما يعد صوته.", "While counting, say “kam wasalt?” (كم وصلت) to hear where you are. Counting pauses only while the app is speaking, so it doesn't count its own voice.")) }
 
                 Section {
                     Toggle(L("نَفَس الصباح عند أول فتح", "Morning breath on first open"), isOn: $morningBreath)

@@ -25,6 +25,7 @@ final class AppModel {
     private(set) var isListening = false
     @ObservationIgnored private var committed = CountState()
     @ObservationIgnored private var stages: [CountingStage] = []
+    @ObservationIgnored private var answeredQuestions = 0
     @ObservationIgnored private var holds = 0 // screens open right now that need quiet
     @ObservationIgnored private var requestTimer: Task<Void, Never>?
     @ObservationIgnored private var teachHandler: ((String) -> Void)?
@@ -46,7 +47,12 @@ final class AppModel {
         static let haptics = "haptics"
         static let onDeviceOnly = "onDeviceOnly"
         static let didOnboard = "didOnboard"
+        /// 0 means only at the goal.
+        static let speakEvery = "speakEvery"
+        /// With VoiceOver on, the count is spoken every ten unless the user chooses otherwise.
+        @MainActor static var defaultSpeakEvery: Int { UIAccessibility.isVoiceOverRunning ? 10 : 0 }
     }
+    private var speakEvery: Int { UserDefaults.standard.object(forKey: Setting.speakEvery) as? Int ?? Setting.defaultSpeakEvery }
     private func isOn(_ key: String) -> Bool { UserDefaults.standard.bool(forKey: key) }
 
     private func listen(_ phrases: [String]) {
@@ -214,6 +220,7 @@ final class AppModel {
     private func commitSegment() {
         guard mode == .counting else { return }
         committed = state
+        answeredQuestions = 0
     }
 
     private func received(_ text: String) {
@@ -230,11 +237,27 @@ final class AppModel {
             heard = text.split(separator: " ").suffix(9).joined(separator: " ")
             let new = CountingEngine.advance(stages, from: committed, transcript: text)
             // The recogniser revises its text; a count already shown is never taken back.
-            guard new.total > state.total else { return }
-            let old = state
-            state = new
-            changed(from: old)
+            if new.total > state.total {
+                let old = state
+                state = new
+                changed(from: old)
+            }
+            let asked = SpokenCount.questionCount(in: text)
+            if asked > answeredQuestions {
+                answeredQuestions = asked
+                sayCount()
+            }
         }
+    }
+
+    /// Answers «كم وصلت؟» with the count and what is left.
+    func sayCount() {
+        guard let dhikr, !state.isFinished else { return }
+        let count = dhikr.isSequence ? state.count : state.total
+        let goal = dhikr.isSequence ? dhikr.steps[state.stage].target : target
+        var words = L("وصلت \(count)", "You are at \(count)")
+        if let goal, goal > count { words += L("، باقي \(goal - count)", ", \(goal - count) to go") }
+        announcer.speak(words, inEnglish: LanguageStore.shared.isEnglish)
     }
 
     private func changed(from old: CountState) {
@@ -258,6 +281,9 @@ final class AppModel {
             announcer.alert(speaks ? next : nil, notification: L("الآن: \(next)", "Now: \(Gloss.of(next)?.sound ?? next)"))
         } else if let target, target > 0, state.total / target > old.total / target {
             announcer.alert(speaks ? L("وصلت \(state.total)", "You reached \(state.total)") : nil, inEnglish: LanguageStore.shared.isEnglish, notification: L("وصلت \(state.total.digits) من \(dhikr.title)", "You reached \(state.total.digits)"))
+        } else if SpokenCount.isDue(from: old.count, to: state.count, every: speakEvery) {
+            // Just the number: the microphone is muted while the app speaks, so it must be short.
+            announcer.speak("\(state.count)", inEnglish: LanguageStore.shared.isEnglish)
         }
     }
 

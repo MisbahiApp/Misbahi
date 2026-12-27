@@ -69,6 +69,17 @@ final class CountingTests: XCTestCase {
         XCTAssertEqual((0..<40).map { plan.step(at: Double($0)) }.max(), 9)
     }
 
+    func testSpokenCount() {
+        XCTAssertEqual((1...100).filter { SpokenCount.isDue(from: $0 - 1, to: $0, every: 33) }, [33, 66, 99])
+        XCTAssertTrue(SpokenCount.isDue(from: 9, to: 12, every: 10))
+        XCTAssertFalse(SpokenCount.isDue(from: 10, to: 9, every: 10))
+        XCTAssertFalse(SpokenCount.isDue(from: 9, to: 10, every: 0))
+        XCTAssertEqual(SpokenCount.questionCount(in: "سبحان الله سبحان الله كم وصلت؟ سبحان الله"), 1)
+        XCTAssertEqual(SpokenCount.questionCount(in: "كم وصلت سبحان الله كم باقي"), 2)
+        XCTAssertEqual(SpokenCount.questionCount(in: "سبحان الله والحمد لله"), 0)
+        XCTAssertEqual(count("سبحان الله", in: "سبحان الله كم وصلت سبحان الله"), 2)
+    }
+
     func testCommands() {
         func check(_ text: String, _ phrase: String, _ target: Int?, line: UInt = #line) {
             XCTAssertEqual(CommandParser.parse(text), VoiceCommand(phrase: phrase, target: target, isExplicit: true), line: line)

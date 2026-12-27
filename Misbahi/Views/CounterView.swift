@@ -84,6 +84,7 @@ struct CounterView: View {
         .buttonStyle(.plain)
         .accessibilityLabel(L("العدد \(shownCount)، \(goalLine)", "Count \(shownCount), \(goalLine)"))
         .accessibilityHint(L("اضغط للعد باللمس", "Tap to count by touch"))
+        .accessibilityAction(named: L("قول العدد", "Say the count")) { model.sayCount() }
     }
 
     private var goalLine: String {

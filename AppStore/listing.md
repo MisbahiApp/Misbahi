@@ -18,6 +18,7 @@
 • أضف أذكارك الخاصة بصوتك
 • تسبيحة الزهراء بمراحلها الثلاث: ٣٤ و٣٣ و٣٣، مع انتقال تلقائي وتنبيه
 • هدف تحدده أنت، مع جرس وكلام واهتزاز عند الوصول
+• اسأله «كم وصلت؟» ويجاوبك بالصوت، أو خلّه يقول العدد كل ١٠ أو ٣٣ أو ١٠٠
 • يكمل العد والشاشة مقفولة
 • تدريب على نطقك إذا احتجت
 • المصحف كاملاً بدون إنترنت، بصفحات مصحف المدينة
@@ -49,6 +50,7 @@ Misbahi keeps remembrance of Allah close, wherever your day takes you. Say your 
 • Ask in Arabic by voice: say what to count and when to alert you
 • Tasbih al-Zahra in its three stages (34, 33, 33), moving on by itself
 • Your own goal, with a chime, spoken words and vibration when you reach it
+• Ask "kam wasalt?" to hear your count, or have it spoken every 10, 33 or 100
 • Keeps counting with the screen locked
 • The whole Quran in Arabic, offline, following the pages of the Madinah Mushaf
 • A daily reading plan: a hizb, a juz, a surah or pages, with a reminder and progress
