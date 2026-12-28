@@ -129,7 +129,7 @@ struct HomeView: View {
                 .font(Theme.heading(25))
                 .foregroundStyle(Theme.ink)
                 .multilineTextAlignment(.center)
-            Text(L("مثال: «ابيك تعد لي كم مرة أقول أستغفر الله، ونبهني عند ١٠٠»", "Just start, for example “Subhan Allah”, and counting begins. Requests in Arabic work too."))
+            Text(L("قل الذكر وأبدأ أعد على طول، أو اطلب بطريقتك: «أبي أستغفر ١٠٠ مرة»", "Just start, for example “Subhan Allah”, and counting begins. Requests in Arabic work too."))
                 .font(.footnote)
                 .foregroundStyle(Theme.soft)
                 .multilineTextAlignment(.center)

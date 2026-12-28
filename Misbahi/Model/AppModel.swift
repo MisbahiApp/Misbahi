@@ -68,7 +68,7 @@ final class AppModel {
         mode = .waitingForRequest
         heard = ""
         hint = nil
-        listen(store.library.flatMap { $0.steps.map(\.text) } + ["عد لي", "نبهني عند", "تسبيحة الزهراء"])
+        listen(store.library.flatMap { $0.steps.map(\.text) } + DhikrMatcher.common.prefix(6).map(\.title) + ["عد لي", "أبي أستغفر", "أبي أسبح", "نبهني عند", "مية مرة", "تسبيحة الزهراء"])
         if !isListening { mode = .idle }
     }
 
@@ -99,7 +99,7 @@ final class AppModel {
             try? await Task.sleep(for: .seconds(1.5))
             guard !Task.isCancelled, let self, self.mode == .waitingForRequest else { return }
             if !self.perform(text, typed: false) {
-                self.hint = L("ما فهمت الطلب، قله مرة ثانية", "I didn't catch that. Please say it again.")
+                self.hint = L("ما عرفت الذكر. قله مباشرة، أو قل «عد لي» وبعدها الذكر", "I didn't recognise that. Say the dhikr itself, or “عد لي” (idd li) and then the dhikr.")
                 self.heard = ""
                 self.listener.restartSegment()
             }
@@ -114,24 +114,19 @@ final class AppModel {
             open(.zahra, confirm: !typed)
             return true
         }
-        let isRequest = command.isExplicit || typed
         let phrase = ArabicText.compact(command.phrase)
         guard !phrase.isEmpty else { return false }
+        let namesOne = command.isExplicit || typed
+        let isRequest = namesOne || command.isWish || command.target != nil
 
-        var match: (dhikr: Dhikr, length: Int, count: Int)?
-        for candidate in store.library where !candidate.isSequence {
-            let count = CountingEngine.advance(candidate.stages, from: CountState(), transcript: command.phrase).total
-            let length = ArabicText.compact(candidate.steps[0].text).count
-            // A request for a longer phrase must not be taken as a shorter one it contains.
-            let fits = !isRequest || Double(phrase.count) < Double(length) * 1.4
-            if count > 0, fits, length > (match?.length ?? 0) { match = (candidate, length, count) }
-        }
-        if let match {
+        if let match = DhikrMatcher.find(command.phrase, in: store.library, whole: namesOne) {
+            if !store.library.contains(where: { $0.id == match.dhikr.id }) { store.upsert(match.dhikr) }
             if let t = command.target { store.setTarget(t, for: match.dhikr) }
-            open(match.dhikr, alreadySaid: isRequest ? 0 : match.count, confirm: isRequest && !typed)
+            // In a request the phrase is named once, not yet said as dhikr.
+            open(match.dhikr, alreadySaid: isRequest && match.count == 1 ? 0 : match.count, confirm: isRequest && !typed)
             return true
         }
-        guard isRequest, phrase.count > 4 else { return false }
+        guard namesOne, phrase.count > 4 else { return false }
         let new = Dhikr.single(UUID().uuidString, command.phrase)
         store.upsert(new)
         if let t = command.target { store.setTarget(t, for: new) }

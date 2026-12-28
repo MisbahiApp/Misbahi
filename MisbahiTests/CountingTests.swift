@@ -93,4 +93,50 @@ final class CountingTests: XCTestCase {
         XCTAssertTrue(CommandParser.parse("ابي تسبيحة الزهراء").isZahra)
         XCTAssertFalse(CommandParser.parse("وين الملح").isExplicit)
     }
+
+    /// People ask in their own words, so none of these uses the example shown in the app.
+    func testAskingFreely() {
+        func opens(_ text: String, _ title: String, _ target: Int? = nil, line: UInt = #line) {
+            let command = CommandParser.parse(text)
+            let match = DhikrMatcher.find(command.phrase, in: Dhikr.suggestions + Dhikr.starterCustom, whole: command.isExplicit)
+            XCTAssertEqual(match?.dhikr.title, title, "\(text) → \(command)", line: line)
+            XCTAssertEqual(command.target, target, text, line: line)
+        }
+        let long = "أستغفر الله ربي وأتوب إليه", salawat = "اللهم صلِّ على محمد وآل محمد"
+        opens("استغفر الله", "أستغفر الله")
+        opens("استغفر الله استغفر الله استغفر الله", "أستغفر الله")
+        opens("استغفر الله ربي واتوب اليه", long)
+        opens("سبحان الله سبحان الله", "سبحان الله")
+        opens("سبحان الله وبحمده", "سبحان الله وبحمده")
+        opens("اللهم صل على محمد", "اللهم صلِّ على محمد")
+        opens("اللهم صل على محمد وال محمد", salawat)
+        opens("ابي استغفر مية مرة", "أستغفر الله", 100)
+        opens("أبي أستغفر ١٠٠ مرة", "أستغفر الله", 100)
+        opens("ابي استغفر الله ميه مره", "أستغفر الله", 100)
+        opens("يلا نستغفر", "أستغفر الله")
+        opens("خلنا نسبح ثلاثة وثلاثين مرة", "سبحان الله", 33)
+        opens("ابغى اسبح", "سبحان الله")
+        opens("100 سبحان الله", "سبحان الله", 100)
+        opens("سبحان الله 100مرة", "سبحان الله", 100)
+        opens("سبحان الله مية", "سبحان الله", 100)
+        opens("الحمد لله لين 50", "الحمد لله", 50)
+        opens("هدفي الف لا اله الا الله", "لا إله إلا الله", 1000)
+        opens("سبحان الله ونبهني عند 100", "سبحان الله", 100)
+        opens("نبهني عند ١٠٠ سبحان الله", "سبحان الله", 100)
+        opens("ابي اصلي على النبي ميه مره", salawat, 100)
+        opens("ابدأ الصلاة على النبي", salawat)
+        opens("احسبي لي استغفار لو سمحتي", "أستغفر الله")
+        opens("عد لي سبحان الله وانا اطبخ", "سبحان الله")
+        opens("بقول لا حول ولا قوة الا بالله", "لا حول ولا قوة إلا بالله")
+        opens("ابي تسبيح", "سبحان الله")
+        opens("انا لله وانا اليه راجعون", "إنا لله وإنا إليه راجعون")
+        XCTAssertTrue(CommandParser.parse("شغل تسبيح الزهراء").isZahra)
+
+        // Ordinary talk must not open anything, nor save a new dhikr.
+        for talk in ["ابي ماي بارد من الثلاجه", "يلا نروح البيت", "وين الملح", "خلنا نطبخ رز", "حط الملح على الاكل", "ابي اصلي"] {
+            let command = CommandParser.parse(talk)
+            XCTAssertFalse(command.isExplicit, talk)
+            XCTAssertNil(DhikrMatcher.find(command.phrase, in: Dhikr.suggestions, whole: false)?.dhikr.title, talk)
+        }
+    }
 }
