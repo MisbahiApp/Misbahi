@@ -8,11 +8,13 @@
 
 **الفئة:** Lifestyle  ·  **العمر:** 4+
 
+**النص الترويجي (١٧٠):** سبّح بصوتك والعدد علينا: عدّ بدون لمس، والمصحف كاملاً، وورد يومي على اتفاقك، ونَفَس هادئ كل صباح.
+
 ## الوصف
 
 سبّح وأنت تطبخ أو تمشي أو تسوق، ومسباحي يعدّ لك بدون ما تلمس الجوال.
 
-افتح التطبيق وقل: «عد لي سبحان الله ونبهني عند مية»، وابدأ.
+افتح التطبيق وقل الذكر، ويبدأ العد. أو اطلب بطريقتك: «أبي أستغفر مية مرة».
 
 • عدّ تلقائي بالصوت لأي ذكر، حتى العبارات الطويلة
 • أضف أذكارك الخاصة بصوتك
@@ -32,6 +34,8 @@
 • عدّ باللمس للأماكن الهادئة
 • بدون إعلانات ولا حساب، وسجلك يبقى على جوالك
 
+مرجع فقرة التنفس: كوتش تهاني الطه.
+
 # English
 
 **Name (30):** Misbahi - Voice Tasbih
@@ -39,6 +43,8 @@
 **Subtitle (30):** Say your dhikr, we count
 
 **Keywords (100):** tasbih,dhikr,zikr,counter,voice,hands free,99 names,allah,tasbeeh,salawat,istighfar,ayah,muslim
+
+**Promotional text (170):** Say your dhikr and Misbahi counts, hands-free. With the whole Quran offline, a daily reading plan and a calm breath each morning.
 
 **Description**
 
