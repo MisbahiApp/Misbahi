@@ -1,4 +1,31 @@
 workflows:
+  # Runs only when started by hand. Needs an App Store Connect key named "Misbahi" in Codemagic,
+  # plus a distribution certificate and an App Store profile for the app identifier.
+  testflight:
+    name: Upload to TestFlight
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    integrations:
+      app_store_connect: Misbahi
+    environment:
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: com.misbahiapp.misbahi
+    scripts:
+      - name: Apply signing
+        script: xcode-project use-profiles
+      - name: Build the app
+        script: |
+          xcode-project build-ipa --project Misbahi.xcodeproj --scheme Misbahi \
+            --archive-xcargs "CURRENT_PROJECT_VERSION=$PROJECT_BUILD_NUMBER"
+    artifacts:
+      - build/ios/ipa/*.ipa
+    publishing:
+      app_store_connect:
+        auth: integration
+        submit_to_testflight: false
+
   check:
     name: Build and test
     instance_type: mac_mini_m2
@@ -65,30 +92,3 @@ workflows:
     artifacts:
       - build.log
       - screenshots/*.png
-
-  # Runs only when started by hand. Needs an App Store Connect key named "Misbahi" in Codemagic,
-  # plus a distribution certificate and an App Store profile for the app identifier.
-  testflight:
-    name: Upload to TestFlight
-    instance_type: mac_mini_m2
-    max_build_duration: 60
-    integrations:
-      app_store_connect: Misbahi
-    environment:
-      xcode: latest
-      ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.misbahiapp.misbahi
-    scripts:
-      - name: Apply signing
-        script: xcode-project use-profiles
-      - name: Build the app
-        script: |
-          xcode-project build-ipa --project Misbahi.xcodeproj --scheme Misbahi \
-            --archive-xcargs "CURRENT_PROJECT_VERSION=$PROJECT_BUILD_NUMBER"
-    artifacts:
-      - build/ios/ipa/*.ipa
-    publishing:
-      app_store_connect:
-        auth: integration
-        submit_to_testflight: false
